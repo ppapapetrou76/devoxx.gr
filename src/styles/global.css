@@ -231,6 +231,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .timeline li.done { border-top-color: var(--gold-soft); }
 .timeline li.done::before { background: var(--gold); }
 .timeline strong { display: block; font-size: 21px; }
+.timeline s { margin-right: 6px; font-weight: 400; opacity: 0.55; }
 .timeline span { font-size: 15px; color: var(--muted); }
 
 /* ---------- Benefits ---------- */

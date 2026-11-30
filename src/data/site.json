@@ -19,8 +19,9 @@
     "tickets": "https://www.eventora.com/en/Events/devoxx-greece-27",
     "cfp": "https://dvgr27.cfp.dev/",
     "newsletter": "https://eepurl.com/hXlPAL",
-    "cfpCloses": "2026-11-30T23:59:59+02:00",
-    "cfpClosesLabel": "30 November 2026",
+    "cfpCloses": "2026-12-04T23:59:59+02:00",
+    "cfpClosesLabel": "Friday 4 December 2026",
+    "cfpExtended": true,
     "ticketTransferUntil": "1 April 2027"
   },
   "announcement": {
@@ -33,7 +34,7 @@
     "photo": "/images/hero.webp",
     "eyebrow": "The 5th edition · by developers, for developers",
     "pitch": "Keynotes, talks, deep dives and hands-on labs on Java, AI, cloud, architecture and developer culture.",
-    "countdownNote": "Call for Papers closes at the end of November"
+    "countdownNote": "Call for Papers extended to Friday 4 December"
   },
   "stats": [
     [
