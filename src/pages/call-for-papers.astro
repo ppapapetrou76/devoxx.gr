@@ -19,7 +19,14 @@ const open = new Date(e.cfpCloses) > new Date();
       <SectionTitle caption={`Speak at ${site.name}`} title="Call for Papers" level="h1" />
       <div class="cfp-status" data-closes={e.cfpCloses}>
         <div class="cfp-open" hidden={!open}>
-          <p><strong>The Call for Papers is open until {e.cfpClosesLabel}.</strong> Submit a talk, a hands-on lab or a deep dive on any of the nine tracks below.</p>
+          {e.cfpExtended ? (
+            <>
+              <span class="tag">Extended</span>
+              <p><strong>The Call for Papers is extended until {e.cfpClosesLabel}.</strong> You have a few more days to submit a talk, a hands-on lab or a deep dive on any of the nine tracks below.</p>
+            </>
+          ) : (
+            <p><strong>The Call for Papers is open until {e.cfpClosesLabel}.</strong> Submit a talk, a hands-on lab or a deep dive on any of the nine tracks below.</p>
+          )}
           <a class="btn btn-gold" href={e.cfp} target="_blank" rel="noopener">Submit a talk</a>
         </div>
         <div class="cfp-closed" hidden={open}>
@@ -72,7 +79,7 @@ const open = new Date(e.cfpCloses) > new Date();
       <ol class="timeline">
         {home.dates.map((d) => (
           <li class:list={{ done: d.done }}>
-            <strong>{d.when}</strong>
+            <strong>{d.was && <><s>{d.was}</s>{' '}</>}{d.when}</strong>
             <span>{d.what}</span>
           </li>
         ))}

@@ -63,7 +63,7 @@ const ticketDates = home.dates.filter((d) => /ticket|registration|Devoxx Greece/
       <ol class="timeline">
         {ticketDates.map((d) => (
           <li class:list={{ done: d.done }}>
-            <strong>{d.when}</strong>
+            <strong>{d.was && <><s>{d.was}</s>{' '}</>}{d.when}</strong>
             <span>{d.what}</span>
           </li>
         ))}

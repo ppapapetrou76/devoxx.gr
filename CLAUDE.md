@@ -120,11 +120,16 @@ closing cards.
   `withVat()` computes the total where needed. Update `site.announcement` to match, and the FAQ prices
   if they changed.
 - **Key dates:** `home.dates`; `done: true` marks a date as passed (gold marker on the timeline).
-  Nothing sets it automatically.
+  Nothing sets it automatically. An optional `was` shows an earlier date struck through before `when`
+  (used for an extended deadline).
 - **Call for Papers:** the page is built open or closed from `site.event.cfpCloses`, and an inline
   script also switches to the closed message in the browser once that date passes, so the page does
   not need a rebuild on the closing day. For a new edition, update `cfp`, `cfpCloses` and
   `cfpClosesLabel`.
+- **Extending the CFP:** move `cfpCloses` and `cfpClosesLabel`, set `site.event.cfpExtended` to
+  `true` (Extended tag and wording on the CFP page), and update `hero.countdownNote`, the CFP row in
+  `home.dates` (with `was`), the CFP card in `home.closing` and the FAQ. For a new edition, set
+  `cfpExtended` back to `false` and drop `was`.
 - **Sponsors:** add logos under `home.sponsors.tiers` (it is empty today):
   `{ "name": "Platinum", "sponsors": [{ "name": "Acme", "logo": "/images/sponsors/acme.png", "href": "https://acme.example" }] }`.
   Logos go in `public/images/sponsors/`, and the sponsor name is used as the logo's alt text.
@@ -139,7 +144,7 @@ closing cards.
 
 ## Upcoming work
 
-- **Speakers and schedule pages**, once the CFP has closed (30 November 2026) and the program is
+- **Speakers and schedule pages**, once the CFP has closed (4 December 2026) and the program is
   published. They replace today's redirects of `/speakers/` and `/schedule/...` to the homepage (see
   "Redirects vs. new pages").
 - **Sponsor logos** in `home.sponsors.tiers` as sponsors sign.
