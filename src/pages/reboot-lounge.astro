@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { url } from '../lib.js';
+
+// Photos from the Reboot Lounge at Voxxed Days Thessaloniki, in public/images/reboot-lounge/.
+const img = (name) => url(`/images/reboot-lounge/${name}.webp`);
+const portrait = { width: 1200, height: 1800 };
+const landscape = { width: 1200, height: 800 };
+
+const steps = [
+  { photo: 'dD_0190', alt: 'Rows of headphones glowing green, red and white', title: 'Pick up headphones', text: 'Take a pair from the table.' },
+  { photo: 'dD_0258', alt: 'Attendee wearing an eye mask and headphones', title: 'Put on an eye mask', text: 'Shut out the screens and the lights.' },
+  { photo: 'dD_0265', alt: 'Attendee lying back on a sofa in an eye mask and glowing red headphones', title: 'Lie back', text: 'Rest for as long as you need, then head back to the talks.' },
+];
+
+// The photos not used above, shown in the strip at the end.
+const more = [
+  ['dD_0189', 'Rows of glowing headphones laid out on a table', landscape],
+  ['dD_0263', 'Attendee asleep on a sofa with red glowing headphones', landscape],
+  ['dD_0192', 'Headphones glowing red, white and green', portrait],
+  ['dD_0244', 'Attendees on a sofa with glowing headphones', landscape],
+  ['dD_0260', 'Attendee resting in an eye mask and green headphones', landscape],
+  ['dD_0197', 'Close-up of a glowing headphone', landscape],
+  ['dD_0256', 'Attendee in an eye mask and green headphones', portrait],
+  ['dD_0266', 'Attendee relaxing in an armchair with headphones', landscape],
+  ['dD_0262', 'Attendee resting in an eye mask and headphones', landscape],
+  ['dD_0245', 'Attendees seen from behind with glowing headphones', landscape],
+  ['dD_0269', 'Attendee resting in a blue-lit corner', { width: 1200, height: 663 }],
+  ['dD_0191', 'Headphones glowing in rows', portrait],
+  ['dD_0248', 'Two attendees with glowing headphones', landscape],
+  ['dD_0193', 'Headphones glowing red and white', portrait],
+  ['dD_0202', 'Headphones glowing red and green', portrait],
+  ['dD_0195', 'Close-up of a white glowing headphone', portrait],
+];
+---
+<Base title="Reboot Lounge" description="The Reboot Lounge at Voxxed Days Thessaloniki: a quiet room with headphones, eye masks and sofas, away from the talks.">
+  <section class="lounge-hero">
+    <img src={img('dD_0259')} alt="Two attendees resting on a sofa in eye masks and glowing headphones" width="1920" height="1280" fetchpriority="high" />
+    <div class="container">
+      <SectionTitle caption="Voxxed Days Thessaloniki" title="Reboot Lounge" level="h1" light rule={false} />
+      <p>A quiet room away from the talks, with headphones, eye masks and sofas.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionTitle caption="How it works" title="Three steps to reboot" />
+      <ol class="lounge-steps">
+        {steps.map((s, i) => (
+          <li>
+            <img src={img(s.photo)} alt={s.alt} {...portrait} loading="lazy" />
+            <span class="lounge-step-no">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-grey">
+    <div class="container lounge-duo">
+      <img src={img('dD_0242')} alt="Two attendees seen from behind, sitting on a blue sofa with glowing headphones" {...landscape} loading="lazy" />
+      <img src={img('dD_0201')} alt="Headphones glowing red and white" {...portrait} loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container lounge-strip-head">
+      <SectionTitle caption="Voxxed Days Thessaloniki" title="More photos" rule={false} />
+      <div class="lounge-strip-ctrls">
+        <button class="lounge-ctrl" type="button" data-dir="-1" aria-label="Scroll back">←</button>
+        <button class="lounge-ctrl" type="button" data-dir="1" aria-label="Scroll forward">→</button>
+      </div>
+    </div>
+    <div class="lounge-strip" tabindex="0" role="region" aria-label="More Reboot Lounge photos">
+      {more.map(([photo, alt, size]) => <img src={img(photo)} alt={alt} {...size} loading="lazy" />)}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var strip = document.querySelector('.lounge-strip');
+      document.querySelectorAll('.lounge-ctrl').forEach(function (b) {
+        b.addEventListener('click', function () {
+          strip.scrollBy({ left: Number(b.dataset.dir) * Math.max(300, strip.clientWidth * 0.8), behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+</Base>
