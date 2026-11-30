@@ -129,7 +129,7 @@ closing cards.
 - **Extending the CFP:** move `cfpCloses` and `cfpClosesLabel`, set `site.event.cfpExtended` to
   `true` (Extended tag and wording on the CFP page), and update `hero.countdownNote`, the CFP row in
   `home.dates` (with `was`), the CFP card in `home.closing` and the FAQ. For a new edition, set
-  `cfpExtended` back to `false` and drop `was`.
+  `cfpExtended` back to `false`, drop `was` and the "(extended)" in that row.
 - **Sponsors:** add logos under `home.sponsors.tiers` (it is empty today):
   `{ "name": "Platinum", "sponsors": [{ "name": "Acme", "logo": "/images/sponsors/acme.png", "href": "https://acme.example" }] }`.
   Logos go in `public/images/sponsors/`, and the sponsor name is used as the logo's alt text.

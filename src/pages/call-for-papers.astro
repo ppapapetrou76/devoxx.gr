@@ -79,7 +79,7 @@ const open = new Date(e.cfpCloses) > new Date();
       <ol class="timeline">
         {home.dates.map((d) => (
           <li class:list={{ done: d.done }}>
-            <strong>{d.was && <><s>{d.was}</s>{' '}</>}{d.when}</strong>
+            <strong>{d.was && <><s aria-hidden="true">{d.was}</s>{' '}</>}{d.when}</strong>
             <span>{d.what}</span>
           </li>
         ))}
