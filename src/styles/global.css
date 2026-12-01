@@ -253,10 +253,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tier-head h3 { margin: 12px 0 4px; font-size: 20px; letter-spacing: 1px; text-transform: uppercase; }
 .tier-head p { margin: 0; font-size: 15px; }
 .tier-body { display: flex; flex-direction: column; gap: 22px; flex: 1; padding: 28px 28px 30px; }
-.tier-price { margin: 0; text-align: center; }
-.tier-price span { font-size: 18px; }
-.tier-price span:first-child { font-size: 26px; vertical-align: top; }
-.tier-price b { font-size: 68px; font-weight: 400; line-height: 1; }
+.tier-price { text-align: center; }
+.tier-price p { margin: 0; }
+.tier-price span { font-size: 26px; vertical-align: top; }
+.tier-price b { font-size: 60px; font-weight: 400; line-height: 1; }
+.tier-price .tier-net { margin-top: 8px; font-family: var(--info); font-size: 16px; opacity: .8; }
 .tier.is-sold-out .tier-price b { text-decoration: line-through; }
 .checks { flex: 1; font-size: 16px; }
 .checks li { position: relative; margin-bottom: 10px; padding-left: 30px; }
