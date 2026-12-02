@@ -41,6 +41,16 @@ Common edits:
 - **New sponsor:** add it under `sponsors.tiers` in `src/data/home.json`, e.g. `{ "name": "Platinum", "sponsors": [{ "name": "Acme", "logo": "/images/sponsors/acme.png", "href": "https://acme.example" }] }`.
 - **New text page:** drop `my-page.html` in `src/content/pages/` and add its title to `src/data/pages.json`. It is served at `/my-page/`.
 
+## Contributing
+
+- Use Node 22.23.4 or newer (`nvm install` reads `.nvmrc` and gets the latest 22).
+- Never push to `main`: every push there deploys straight to production.
+- Work on a branch and open a pull request. The PR template has a short checklist.
+- The **Build** check runs `npm run build` on every pull request and must pass.
+- Pull requests are squash-merged. Titles are short imperative sentences ("Add Tickets page").
+- Claude Code users get shared project settings from `.claude/settings.json` and the dev server preview
+  from `.claude/launch.json`. Put personal overrides in `.claude/settings.local.json`, which is not committed.
+
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.

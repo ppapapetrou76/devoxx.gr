@@ -22,6 +22,8 @@ npm run fetch-assets   # re-downloads images listed in scripts/assets.txt that a
 There are no tests and no linter. A change is verified by `npm run build` passing and by looking at the
 affected pages in `npm run dev`, at desktop and phone width (about 375 px).
 
+Node 22 is pinned in `.nvmrc` (Astro 7 needs 22.23.4 or newer, as `engines` in `package.json` says); both GitHub workflows read it.
+
 ## Workflow
 
 - Never push to `main`: it deploys straight to production. Work on a branch, open a PR, and the PR is
@@ -29,7 +31,17 @@ affected pages in `npm run dev`, at desktop and phone width (about 375 px).
 - Before opening a PR: `npm run build` passes, and every page you touched has been checked in the dev
   server.
 - Commit and PR titles are short imperative sentences ("Add Tickets and Call for Papers pages"). The
-  body is a few bullets describing what changes for a visitor, not which files changed.
+  body is a few bullets describing what changes for a visitor, not which files changed. Fill in
+  `.github/pull_request_template.md`.
+- The **Build** workflow (`.github/workflows/pr-build.yml`) runs `npm ci`, `fetch-assets` and
+  `npm run build` on every PR to `main`. `deploy.yml` runs only on pushes to `main`.
+- Several people work on this repo. `.claude/settings.json` (shared permissions) and
+  `.claude/launch.json` (the `dev` preview server) are committed; personal overrides go in
+  `.claude/settings.local.json`, which is gitignored. Drafts such as `pr-description-*.md` and the
+  `mockups/` folder are gitignored too, so they stay local; the `mockups` preview server in
+  `launch.json` only works where that folder exists.
+- The deny rules in `.claude/settings.json` block the usual spellings of a push to `main` or a force
+  push, not every one. Branch protection on `main` is what really stops a push there.
 
 ## Layout of the code
 
