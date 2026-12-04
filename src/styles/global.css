@@ -277,6 +277,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .people strong { display: block; font-size: 17px; line-height: 1.25; }
 .people .caption { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; }
 .people a:hover strong { color: var(--link); }
+.people .speaker-initials { width: 118px; height: 118px; margin: 0 auto 12px; }
 
 .bios { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 22px; }
 .bio { display: flex; gap: 20px; align-items: flex-start; }

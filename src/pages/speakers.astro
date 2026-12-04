@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import data from '../data/speakers.json';
 import site from '../data/site.json';
-import { url } from '../lib.js';
+import { url, speakerAnchor as anchor, speakerInitials as initials, jsonLdText } from '../lib.js';
 
 const { speakers } = data;
 const networks = [
@@ -15,11 +15,7 @@ const networks = [
   ['mastodon', 'Mastodon'],
 ];
 // Talk titles still marked "TBA" in the CFP app are shown as "Talk title to be announced".
-// Card anchors are prefixed so a speaker's slug can never clash with an id of the page itself.
-const anchor = (s) => `speaker-${s.slug}`;
 const announced = (title) => title && !/^\s*TBA\b/i.test(title);
-// Shown in place of a missing photo: first letters of the first and last name.
-const initials = (s) => [s.firstName, s.lastName].filter(Boolean).map((w) => w.match(/\p{L}/u)?.[0] ?? '').join('').toUpperCase();
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -38,8 +34,6 @@ const jsonLd = {
     },
   })),
 };
-// Speaker text goes into a <script> element, so "<" is escaped to keep it from closing the tag.
-const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
 const caption = speakers.length
   ? `${speakers.length} confirmed so far, with more to come`
@@ -49,7 +43,7 @@ const description = speakers.length
   : `The speakers of ${site.name}, ${site.event.dates}, will be announced here as the program comes together.`;
 ---
 <Base title="Speakers" current="Speakers" description={description}>
-  {speakers.length > 0 && <script slot="head" type="application/ld+json" set:html={jsonLdText} />}
+  {speakers.length > 0 && <script slot="head" type="application/ld+json" set:html={jsonLdText(jsonLd)} />}
   <section class="section section-grey">
     <div class="container">
       <SectionTitle caption={caption} title="Speakers" level="h1" />
