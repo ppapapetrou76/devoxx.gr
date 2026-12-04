@@ -1,0 +1,83 @@
+{
+  "source": "https://dvgr27.cfp.dev/api/public",
+  "speakers": [
+    {
+      "id": 4306,
+      "slug": "sarah-drasner",
+      "name": "Sarah Drasner",
+      "firstName": "Sarah",
+      "lastName": "Drasner",
+      "company": "Google",
+      "photo": "/images/speakers/sarah-drasner.webp",
+      "photoSource": "https://avatars.githubusercontent.com/u/2281088?v=4",
+      "bio": [
+        "Sarah is a Distinguished Engineer, and Area Tech Lead for AI and the Web Ecosystem for Chrome at Google. She's formerly Sr. Director of Engineering at Google, leading the Core Infrastructure teams that power Google apps (Search, YouTube, Workspace, Cloud, etc) on the Web, Android, iOS, Multiplatform, Experimentation, and Client Observability. She was Incident Commander for Core Developer Infrastructure at Google"
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/sarahdrasner/",
+        "x": "https://x.com/sarah_edo",
+        "bluesky": "https://bsky.app/profile/sarahedo.bsky.social"
+      },
+      "talks": [
+        {
+          "id": 9616,
+          "title": "TBA Session by Sarah Drasner",
+          "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 8893,
+      "slug": "marianne-hoornenborg",
+      "name": "Marianne Hoornenborg",
+      "firstName": "Marianne",
+      "lastName": "Hoornenborg",
+      "company": "Dutch Chamber of Commerce",
+      "photo": "/images/speakers/marianne-hoornenborg.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-30b33e7e-dbc2-4169-9902-037e4c97c680.jpg",
+      "bio": [
+        "Lead for the Dutch Java community NLJUG and CIO Office Strategist at the Dutch Chamber of Commerce (KVK). Marianne is happily employed where she embarked on her Java career a decade ago. She is passionate about promoting gender diversity and challenging stereotypes about our profession.",
+        "As international speaker, Marianne explores the concepts that are hidden beneath the surface of the technology we deploy every day. Her talks invite curiosity, challenge assumptions and turn complex ideas into fun discoveries. She aims for the audience to enjoy her talks as much as she enjoyed preparing them."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/mhoornenborg/",
+        "bluesky": "https://bsky.app/profile/marianne-h.bsky.social"
+      },
+      "talks": [
+        {
+          "id": 9851,
+          "title": "TBA session by Marianne",
+          "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 8891,
+      "slug": "harry-roberts",
+      "name": "Harry Roberts",
+      "firstName": "Harry",
+      "lastName": "Roberts",
+      "photo": "/images/speakers/harry-roberts.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-f8380368-88a3-4ae0-8ac2-d7cb1f376bdb.jpg",
+      "bio": [
+        "Harry is an independent Consultant Web Performance Engineer from the UK. He helps some of the world’s largest and most respected organisations find and fix their site-speed issues.",
+        "He is a Google Developer Expert and Cloudinary Media Developer Expert, and has consulted for clients ranging from the United Nations to the BBC, General Electric to the Financial Times. He is also co-chair of performance.now(), the web performance conference for professionals.",
+        "When not working with clients, he writes, teaches, and speaks about web performance. When not working at all, he’s probably out on his bike."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/csswizardry/",
+        "x": "https://x.com/csswizardry"
+      },
+      "talks": [
+        {
+          "id": 9615,
+          "title": "TBA Harry Roberts Session TBA soon -",
+          "track": "Front-end & UX",
+          "sessionType": "Conference"
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "fetch-assets": "node scripts/fetch-assets.mjs",
-    "webp": "node scripts/webp.mjs"
+    "webp": "node scripts/webp.mjs",
+    "sync-speakers": "node scripts/sync-speakers.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

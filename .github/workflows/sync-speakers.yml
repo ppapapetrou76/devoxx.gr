@@ -1,0 +1,111 @@
+name: Sync speakers
+
+# Once a day, copies the confirmed speakers from the CFP app's public API into
+# src/data/speakers.json and public/images/speakers/ (scripts/sync-speakers.mjs), and opens a pull
+# request when anything changed. While that pull request is open, later runs update it, or close it
+# if the speakers match main again. Run it by hand from the Actions tab ("Run workflow") on
+# announcement days.
+#
+# The bot branch is rebuilt from main on every run, so don't push your own commits to it: edit the
+# data after merging, or close the pull request and let the next run open a fresh one.
+#
+# Pull requests opened with GITHUB_TOKEN don't start the Build workflow, so this job builds the
+# site itself before opening or updating one. The token is given only to the steps that talk to
+# GitHub, not to npm or the sync script, which handle third-party data.
+on:
+  schedule:
+    - cron: '17 5 * * *' # every day at 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-speakers
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: bot/sync-speakers
+    defaults:
+      run:
+        shell: bash # adds pipefail, so a failed sync is not hidden by tee
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - id: sync
+        run: |
+          npm run --silent sync-speakers | tee sync.log
+          echo "summary=$(tail -n 1 sync.log)" >> "$GITHUB_OUTPUT"
+
+      - id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          paths=(src/data/speakers.json public/images/speakers)
+          git add -A -- "${paths[@]}"
+          pr=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+          if git diff --cached --quiet; then
+            echo "Speakers match main."
+            echo "action=none" >> "$GITHUB_OUTPUT"
+            if [ -n "$pr" ]; then
+              gh pr close "$pr" --delete-branch \
+                --comment "Closed by the Sync speakers workflow: the speakers in the CFP app match main again."
+            fi
+          elif [ -n "$pr" ] \
+            && git fetch --quiet origin "$BRANCH" \
+            && git diff --cached --quiet "origin/$BRANCH" -- "${paths[@]}"; then
+            echo "Pull request #$pr already has these changes."
+            echo "action=none" >> "$GITHUB_OUTPUT"
+          else
+            echo "action=push" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.changes.outputs.action == 'push'
+        run: |
+          npm run fetch-assets
+          npm run build
+
+      - if: steps.changes.outputs.action == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.sync.outputs.summary }}
+          PR: ${{ steps.changes.outputs.pr }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m "Update confirmed speakers" -m "$SUMMARY"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push --force origin "HEAD:refs/heads/$BRANCH"
+
+          cat > pr-body.md <<EOF
+          ## What changes for visitors
+
+          - The confirmed speakers now match the CFP app (sync result: $SUMMARY).
+          - Check the names, photos and bios before merging. The site was built by the sync job;
+            the Build check does not run on this bot's pull requests.
+
+          Opened by the daily Sync speakers workflow. Later runs update this pull request until it
+          is merged or closed.
+          EOF
+
+          if [ -n "$PR" ]; then
+            gh pr edit "$PR" --body-file pr-body.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "Update confirmed speakers" --body-file pr-body.md
+          fi
