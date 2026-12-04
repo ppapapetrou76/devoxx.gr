@@ -151,7 +151,7 @@ const ticketsCaption = onSaleTier || !nextTier
             <li>
               <a href={url(`/speakers/#${speakerAnchor(s)}`)}>
                 {s.photo
-                  ? <img src={url(s.photo)} alt={s.name} width="118" height="118" loading="lazy" />
+                  ? <img src={url(s.photo)} alt="" width="118" height="118" loading="lazy" />
                   : <span class="speaker-initials" aria-hidden="true">{speakerInitials(s)}</span>}
                 <strong>{s.name}</strong>
                 {s.company && <span class="caption">{s.company}</span>}
