@@ -157,8 +157,8 @@ closing cards.
   photos and bios and merge it. To change a speaker, change them in the CFP app; a hand edit is
   overwritten by the next sync. Bios are plain-text paragraphs: render every speaker field as text,
   never with `set:html`, and escape `<` in JSON-LD built from them, as `speakers.astro` does.
-  The Speakers page (`speakers.astro`) shows them, hides talk titles still starting with "TBA",
-  and gives each card an anchor (`/speakers/#<slug>`). The sync refuses a list that shrank below half (`-- --allow-drop` when run
+  The Speakers page (`speakers.astro`) shows them, replaces talk titles still starting with "TBA" with
+  "Talk title to be announced", and gives each card an anchor (`/speakers/#speaker-<slug>`). The sync refuses a list that shrank below half (`-- --allow-drop` when run
   by hand accepts it), and `-- --refresh-photos` downloads every photo again. For a new edition,
   change the API address at the top of `scripts/sync-speakers.mjs` (`dvgr27` is this edition).
 - **Committee member:** add an entry to `committee.json` and a 240×240 WebP photo in

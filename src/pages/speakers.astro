@@ -15,6 +15,8 @@ const networks = [
   ['mastodon', 'Mastodon'],
 ];
 // Talk titles still marked "TBA" in the CFP app are shown as "Talk title to be announced".
+// Card anchors are prefixed so a speaker's slug can never clash with an id of the page itself.
+const anchor = (s) => `speaker-${s.slug}`;
 const announced = (title) => title && !/^\s*TBA\b/i.test(title);
 // Shown in place of a missing photo: first letters of the first and last name.
 const initials = (s) => [s.firstName, s.lastName].filter(Boolean).map((w) => w.match(/\p{L}/u)?.[0] ?? '').join('').toUpperCase();
@@ -29,7 +31,7 @@ const jsonLd = {
     item: {
       '@type': 'Person',
       name: s.name,
-      url: new URL(url(`/speakers/#${s.slug}`), Astro.site).href,
+      url: new URL(url(`/speakers/#${anchor(s)}`), Astro.site).href,
       ...(s.photo ? { image: new URL(url(s.photo), Astro.site).href } : {}),
       ...(s.company ? { worksFor: { '@type': 'Organization', name: s.company } } : {}),
       ...(Object.keys(s.links).length ? { sameAs: Object.values(s.links) } : {}),
@@ -54,7 +56,7 @@ const description = speakers.length
       {speakers.length > 0 ? (
         <ul class="bios speakers">
           {speakers.map((s) => (
-            <li class="card bio" id={s.slug}>
+            <li class="card bio" id={anchor(s)}>
               {s.photo
                 ? <img src={url(s.photo)} alt={s.name} width="110" height="110" loading="lazy" />
                 : <span class="speaker-initials" aria-hidden="true">{initials(s)}</span>}
