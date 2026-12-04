@@ -60,7 +60,7 @@ Node 22 is pinned in `.nvmrc` (Astro 7 needs 22.23.4 or newer, as `engines` in `
 | `src/pages/` | One `.astro` per page; `[slug].astro` renders the text pages; `robots.txt.js` |
 | `src/layouts/Base.astro` | `<head>` (title, meta, canonical, Open Graph), header, menu, footer, Metricool analytics |
 | `src/components/` | `SectionTitle` (house heading style) and `TicketTiers` (used on homepage and Tickets page) |
-| `src/lib.js` | `url()` / `withBase()` base-path helpers, `withVat()`, `ticketOffers()` for schema.org |
+| `src/lib.js` | `url()` / `withBase()` base-path helpers, `withVat()`, `ticketOffers()` for schema.org, speaker anchors and initials, `jsonLdText()` |
 | `src/styles/global.css`, `dark.css` | Base styles and the dark theme, which is loaded after it and is what ships |
 | `astro.config.mjs` | `site`, `base`, `trailingSlash: 'always'`, redirects from the old WordPress URLs, sitemap |
 | `public/images/` | All images, committed |
@@ -113,7 +113,8 @@ closing cards.
   photos in `home.team` (`our-mission.jpg`, `dna.jpg`, `team.jpg`) have no WebP copy yet, so don't
   point them at `.webp` without creating it first.
 - The homepage emits schema.org `Event` JSON-LD, with ticket offers built from `home.tickets` by
-  `ticketOffers()`; the Team page emits `Person` markup. Keep them in step with the data.
+  `ticketOffers()` and performers from `speakers.json`; the Team page emits `Person` markup, and the
+  Speakers page an `ItemList` of `Person`. Keep them in step with the data.
 - Canonical, Open Graph and JSON-LD URLs are always `https` (`astro.config.mjs` forces it).
 - New pages are picked up by the sitemap automatically (the 404 page and redirect stubs are left
   out). `noindex` on `Base` adds a robots `noindex` meta tag instead of a canonical link; the 404 page
@@ -156,9 +157,10 @@ closing cards.
   (`dvgr27.cfp.dev`, the accepted speakers) through the daily Sync speakers PR; review its names,
   photos and bios and merge it. To change a speaker, change them in the CFP app; a hand edit is
   overwritten by the next sync. Bios are plain-text paragraphs: render every speaker field as text,
-  never with `set:html`, and escape `<` in JSON-LD built from them, as `speakers.astro` does.
+  never with `set:html`, and write JSON-LD that holds them with `jsonLdText()` from `src/lib.js`, which escapes `<`.
   The Speakers page (`speakers.astro`) shows them, replaces talk titles still starting with "TBA" with
-  "Talk title to be announced", and gives each card an anchor (`/speakers/#speaker-<slug>`). The sync refuses a list that shrank below half (`-- --allow-drop` when run
+  "Talk title to be announced", and gives each card an anchor (`/speakers/#speaker-<slug>`).
+  The homepage Speakers section shows the first 12 and is hidden while there are none. The sync refuses a list that shrank below half (`-- --allow-drop` when run
   by hand accepts it), and `-- --refresh-photos` downloads every photo again. For a new edition,
   change the API address at the top of `scripts/sync-speakers.mjs` (`dvgr27` is this edition).
 - **Committee member:** add an entry to `committee.json` and a 240×240 WebP photo in
@@ -172,7 +174,6 @@ closing cards.
 
 ## Upcoming work
 
-- **Speakers on the homepage**, a short section linking to the Speakers page.
 - **Schedule page**, once the program is published. It replaces today's redirects of `/schedule/...`
   to the homepage (see "Redirects vs. new pages").
 - **Sponsor logos** in `home.sponsors.tiers` as sponsors sign.
