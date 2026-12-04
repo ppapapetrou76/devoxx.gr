@@ -188,7 +188,7 @@
       {
         "name": "Early Bird",
         "caption": "3 day conference ticket. Our early bird at a low price for our early adopters.",
-        "price": "240",
+        "price": "200",
         "state": "upcoming",
         "status": "From mid December",
         "extra": [
@@ -200,7 +200,7 @@
       {
         "name": "Standard",
         "caption": "3 day conference ticket. Our standard ticket price for those who want to wait for the full list of speakers first.",
-        "price": "300",
+        "price": "260",
         "state": "upcoming",
         "status": "From 23 January",
         "extra": [

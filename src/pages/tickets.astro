@@ -21,7 +21,7 @@ const ticketDates = home.dates.filter((d) => /ticket|registration|Devoxx Greece/
       <SectionTitle caption={`${e.dates} · ${e.venueShort}`} title="Tickets" level="h1" />
       <div class="prose">
         <p>One ticket covers all three days of {site.name}. Tickets are sold in three batches, and each batch costs more than the one before, so the earlier you buy, the less you pay.</p>
-        <p>Prices exclude Greek VAT at {vat}%, which is charged to every attendee, including those travelling from abroad.</p>
+        <p>Prices include Greek VAT at {vat}%, which is charged to every attendee, including those travelling from abroad. The price without VAT is shown under each total.</p>
       </div>
     </div>
   </section>
@@ -37,7 +37,7 @@ const ticketDates = home.dates.filter((d) => /ticket|registration|Devoxx Greece/
       <SectionTitle caption="What you pay" title="Prices with VAT" />
       <div class="prose">
         <table class="price-table">
-          <thead><tr><th>Ticket</th><th>On sale</th><th>Price</th><th>With {vat}% VAT</th></tr></thead>
+          <thead><tr><th>Ticket</th><th>On sale</th><th>Without VAT</th><th>With {vat}% VAT</th></tr></thead>
           <tbody>
             {tiers.map((t) => (
               <tr><td>{t.name}</td><td>{t.status}</td><td>€{t.price}</td><td>€{withVat(t.price, vat)}</td></tr>
