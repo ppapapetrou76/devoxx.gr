@@ -28,7 +28,9 @@ const allowDrop = process.argv.includes('--allow-drop');
 const refreshPhotos = process.argv.includes('--refresh-photos');
 const maxPhotoBytes = 5 * 1024 * 1024;
 const photoFormats = new Set(['jpeg', 'png', 'webp', 'gif']);
-const warn = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `warning: ${msg}`);
+// One line, no control characters: speaker text must not be read as a workflow command.
+const oneLine = (s) => s.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim();
+const warn = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${oneLine(msg)}` : `warning: ${oneLine(msg)}`);
 
 async function getJson(path) {
   const res = await fetch(`${api}${path}`, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(30_000) });
@@ -62,10 +64,11 @@ const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
 
 // HTML bio -> plain-text paragraphs. Paragraph, line-break and list boundaries become breaks; other
 // tags and comments are dropped. A bare "<" that doesn't start a tag ("a < b") is kept as text.
+// Bios are capped first, so a huge or malformed one can't stall the regular expressions below.
 function bioParagraphs(html) {
   if (typeof html !== 'string' || !html) return [];
   return decode(
-    html
+    html.slice(0, 20_000)
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '')
       .replace(/<\s*(br|\/p|\/div|\/li|\/h[1-6]|\/ul|\/ol)\b[^>]*>/gi, '\n')
@@ -79,7 +82,7 @@ function bioParagraphs(html) {
 const slugify = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const clean = (s) => (typeof s === 'string' && s.trim() ? s.trim() : undefined);
+const clean = (s) => (typeof s === 'string' && oneLine(s) ? oneLine(s) : undefined);
 // A handle, accepting a pasted profile URL ("https://www.linkedin.com/in/jane/" -> "jane").
 const handle = (s) => clean(s)
   ?.replace(/^https?:\/\/(www\.)?(linkedin\.com\/in|x\.com|twitter\.com|bsky\.app\/profile)\//i, '')
@@ -108,8 +111,14 @@ async function savePhoto(source, slug) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   if (!res.url.startsWith('https://')) throw new Error(`redirected to a non-https address`);
   if (Number(res.headers.get('content-length')) > maxPhotoBytes) throw new Error('larger than 5 MB');
-  const input = Buffer.from(await res.arrayBuffer());
-  if (input.length > maxPhotoBytes) throw new Error('larger than 5 MB');
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of res.body) {
+    size += chunk.length;
+    if (size > maxPhotoBytes) throw new Error('larger than 5 MB');
+    chunks.push(chunk);
+  }
+  const input = Buffer.concat(chunks);
   const { format } = await sharp(input).metadata();
   if (!photoFormats.has(format)) throw new Error(`unsupported image format ${format}`);
   const target = join(photoDir, `${slug}.webp`);
@@ -137,14 +146,14 @@ if (!Array.isArray(previous?.speakers)) {
 }
 const before = new Map(previous.speakers.map((s) => [s.id, s]));
 
-const [listed, count, talks] = await Promise.all([getSpeakers(), getJson('/speakers/count'), getJson('/talks')]);
+const [listed, count, talkList] = await Promise.all([getSpeakers(), getJson('/speakers/count'), getJson('/talks')]);
+const talks = talkList ?? []; // 204 No Content means no talks
 if (!Array.isArray(talks)) throw new Error('talks: expected a list');
 const byId = new Map();
 for (const sp of listed) {
   if (!Number.isInteger(sp?.id)) throw new Error('speakers: a speaker without a numeric id');
   byId.set(sp.id, sp);
 }
-// Ascending id order, so a slug shared by two speakers always goes to the one registered first.
 const rawSpeakers = [...byId.values()].sort((a, b) => a.id - b.id);
 if (rawSpeakers.length !== Number(count)) {
   throw new Error(`the API lists ${rawSpeakers.length} distinct speakers but counts ${count}; nothing written`);
@@ -167,15 +176,36 @@ for (const t of talks) {
   }
 }
 
-await mkdir(photoDir, { recursive: true });
+const nameOf = (sp) => clean(sp.fullName)
+  ?? ([clean(sp.firstName), clean(sp.lastName)].filter(Boolean).join(' ') || `Speaker ${sp.id}`);
+const baseSlug = (sp) => slugify(nameOf(sp)) || `speaker-${sp.id}`;
+
+// Slugs (page anchors and photo names) stay put: a known speaker keeps theirs while it still fits
+// their name; new speakers get the plain slug, or slug-<id> if it is taken.
 const slugs = new Set();
+const slugOf = new Map();
+for (const sp of rawSpeakers) {
+  const old = before.get(sp.id)?.slug;
+  const base = baseSlug(sp);
+  if ((old === base || old === `${base}-${sp.id}`) && !slugs.has(old)) {
+    slugOf.set(sp.id, old);
+    slugs.add(old);
+  }
+}
+for (const sp of rawSpeakers) {
+  if (slugOf.has(sp.id)) continue;
+  const base = baseSlug(sp);
+  const slug = slugs.has(base) ? `${base}-${sp.id}` : base;
+  slugOf.set(sp.id, slug);
+  slugs.add(slug);
+}
+
+await mkdir(photoDir, { recursive: true });
 const speakers = [];
 let failed = 0;
 for (const sp of rawSpeakers) {
-  const name = clean(sp.fullName) ?? ([clean(sp.firstName), clean(sp.lastName)].filter(Boolean).join(' ') || `Speaker ${sp.id}`);
-  let slug = slugify(name) || `speaker-${sp.id}`;
-  if (slugs.has(slug)) slug = `${slug}-${sp.id}`;
-  slugs.add(slug);
+  const name = nameOf(sp);
+  const slug = slugOf.get(sp.id);
 
   const old = before.get(sp.id);
   const source = clean(sp.imageUrl);

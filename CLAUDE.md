@@ -37,7 +37,7 @@ Node 22 is pinned in `.nvmrc` (Astro 7 needs 22.23.4 or newer, as `engines` in `
 - The **Build** workflow (`.github/workflows/pr-build.yml`) runs `npm ci`, `fetch-assets` and
   `npm run build` on every PR to `main`. `deploy.yml` runs only on pushes to `main`.
 - The **Sync speakers** workflow (`.github/workflows/sync-speakers.yml`) runs daily and by hand. It
-  opens or updates one bot PR (branch `bot/sync-speakers`) when the speakers in the CFP app changed.
+  opens, updates or closes one bot PR (branch `bot/sync-speakers`) when the speakers in the CFP app changed.
   The Build workflow does not run on that PR, so the sync job builds the site itself.
 - Several people work on this repo. `.claude/settings.json` (shared permissions) and
   `.claude/launch.json` (the `dev` preview server) are committed; personal overrides go in

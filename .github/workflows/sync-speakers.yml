@@ -28,6 +28,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       BRANCH: bot/sync-speakers
     defaults:
