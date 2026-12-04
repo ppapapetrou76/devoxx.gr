@@ -39,6 +39,11 @@ a:hover { color: #ffd166; }
 .people a { color: #fff; }
 .people a:hover strong { color: var(--gold); }
 .bio .bio-text p { color: #dedad2; }
+.bio h2 { color: #fff; }
+.speaker-talks { color: var(--text); }
+.speaker-talks span { color: var(--soft); }
+.speaker-track { background: var(--edge); color: var(--text); }
+.speaker-initials { background: var(--edge); }
 
 .venue-map { background: var(--panel); filter: invert(0.92) hue-rotate(180deg) saturate(0.7); }
 

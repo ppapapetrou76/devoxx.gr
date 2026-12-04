@@ -81,8 +81,8 @@ URL), even though production is at `/`. Keep it working:
 `site.menu` exactly (`"Home"`, `"Tickets"`, `"CFP"`, ...). `[slug].astro` hard-codes `FAQ` for the
 FAQ page.
 
-**Redirects vs. new pages.** `astro.config.mjs` maps old WordPress URLs to new ones. `/speakers/`,
-`/schedule/...`, `/talk/` and others currently go to `/`. When you build a real page at one of those
+**Redirects vs. new pages.** `astro.config.mjs` maps old WordPress URLs to new ones. `/schedule/...`,
+`/talk/` and others currently go to `/` (`/schedule/speaker-details/` goes to `/speakers/`). When you build a real page at one of those
 paths, remove its entry from the `moved` map, or the redirect and the page will collide. When you
 rename or remove a page, add a redirect from the old path.
 
@@ -156,7 +156,9 @@ closing cards.
   (`dvgr27.cfp.dev`, the accepted speakers) through the daily Sync speakers PR; review its names,
   photos and bios and merge it. To change a speaker, change them in the CFP app; a hand edit is
   overwritten by the next sync. Bios are plain-text paragraphs: render every speaker field as text,
-  never with `set:html`. The sync refuses a list that shrank below half (`-- --allow-drop` when run
+  never with `set:html`, and escape `<` in JSON-LD built from them, as `speakers.astro` does.
+  The Speakers page (`speakers.astro`) shows them, replaces talk titles still starting with "TBA" with
+  "Talk title to be announced", and gives each card an anchor (`/speakers/#speaker-<slug>`). The sync refuses a list that shrank below half (`-- --allow-drop` when run
   by hand accepts it), and `-- --refresh-photos` downloads every photo again. For a new edition,
   change the API address at the top of `scripts/sync-speakers.mjs` (`dvgr27` is this edition).
 - **Committee member:** add an entry to `committee.json` and a 240×240 WebP photo in
@@ -170,10 +172,9 @@ closing cards.
 
 ## Upcoming work
 
-- **Speakers and schedule pages.** Speaker data is synced already (see "Speakers" under Common
-  changes); the Speakers page and a homepage section come next, the schedule once the program is
-  published. They replace today's redirects of `/speakers/` and `/schedule/...` to the homepage (see
-  "Redirects vs. new pages").
+- **Speakers on the homepage**, a short section linking to the Speakers page.
+- **Schedule page**, once the program is published. It replaces today's redirects of `/schedule/...`
+  to the homepage (see "Redirects vs. new pages").
 - **Sponsor logos** in `home.sponsors.tiers` as sponsors sign.
 
 ## Writing style for site text

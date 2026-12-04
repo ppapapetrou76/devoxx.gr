@@ -1,0 +1,98 @@
+---
+// Confirmed speakers, from src/data/speakers.json (synced daily from the CFP app; see CLAUDE.md).
+// Every speaker field is text the speaker wrote: render it as text, never with set:html.
+import Base from '../layouts/Base.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import data from '../data/speakers.json';
+import site from '../data/site.json';
+import { url } from '../lib.js';
+
+const { speakers } = data;
+const networks = [
+  ['linkedin', 'LinkedIn'],
+  ['x', 'X'],
+  ['bluesky', 'Bluesky'],
+  ['mastodon', 'Mastodon'],
+];
+// Talk titles still marked "TBA" in the CFP app are shown as "Talk title to be announced".
+// Card anchors are prefixed so a speaker's slug can never clash with an id of the page itself.
+const anchor = (s) => `speaker-${s.slug}`;
+const announced = (title) => title && !/^\s*TBA\b/i.test(title);
+// Shown in place of a missing photo: first letters of the first and last name.
+const initials = (s) => [s.firstName, s.lastName].filter(Boolean).map((w) => w.match(/\p{L}/u)?.[0] ?? '').join('').toUpperCase();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${site.name} speakers`,
+  itemListElement: speakers.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Person',
+      name: s.name,
+      url: new URL(url(`/speakers/#${anchor(s)}`), Astro.site).href,
+      ...(s.photo ? { image: new URL(url(s.photo), Astro.site).href } : {}),
+      ...(s.company ? { worksFor: { '@type': 'Organization', name: s.company } } : {}),
+      ...(Object.keys(s.links).length ? { sameAs: Object.values(s.links) } : {}),
+    },
+  })),
+};
+// Speaker text goes into a <script> element, so "<" is escaped to keep it from closing the tag.
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+
+const caption = speakers.length
+  ? `${speakers.length} confirmed so far, with more to come`
+  : 'The first speakers will be announced soon';
+const description = speakers.length
+  ? `Meet the confirmed speakers of ${site.name}, ${site.event.dates} at ${site.event.venue}, ${site.event.city}. More are announced as the program comes together.`
+  : `The speakers of ${site.name}, ${site.event.dates}, will be announced here as the program comes together.`;
+---
+<Base title="Speakers" current="Speakers" description={description}>
+  {speakers.length > 0 && <script slot="head" type="application/ld+json" set:html={jsonLdText} />}
+  <section class="section section-grey">
+    <div class="container">
+      <SectionTitle caption={caption} title="Speakers" level="h1" />
+      {speakers.length > 0 ? (
+        <ul class="bios speakers">
+          {speakers.map((s) => (
+            <li class="card bio" id={anchor(s)}>
+              {s.photo
+                ? <img src={url(s.photo)} alt={s.name} width="110" height="110" loading="lazy" />
+                : <span class="speaker-initials" aria-hidden="true">{initials(s)}</span>}
+              <div>
+                <h2>{s.name}</h2>
+                {s.company && <p class="caption">{s.company}</p>}
+                {s.talks.length > 0 && (
+                  <ul class="speaker-talks">
+                    {s.talks.map((t) => (
+                      <li>
+                        {announced(t.title) ? <strong>{t.title}</strong> : <span>Talk title to be announced</span>}
+                        {t.track && <span class="speaker-track">{t.track}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {s.bio.length > 0 && (
+                  <div class="bio-text">{s.bio.map((p) => <p>{p}</p>)}</div>
+                )}
+                {Object.keys(s.links).length > 0 && (
+                  <ul class="speaker-links">
+                    {networks.filter(([key]) => s.links[key]).map(([key, label]) => (
+                      <li><a href={s.links[key]} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} on ${label}`}>{label}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="speakers-empty">The program committee is reviewing the talks submitted to the Call for Papers. Confirmed speakers appear here as they are announced.</p>
+      )}
+      {speakers.length > 0 && (
+        <p class="speakers-more">More speakers are added as the program committee confirms them. <a href={url('/tickets/')}>Get your ticket</a></p>
+      )}
+    </div>
+  </section>
+</Base>
