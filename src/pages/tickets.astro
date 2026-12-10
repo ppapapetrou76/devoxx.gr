@@ -9,19 +9,20 @@ import { url, withVat } from '../lib.js';
 const e = site.event;
 const { tiers, vat } = home.tickets;
 const onSale = tiers.some((t) => t.state === 'on-sale');
+const nextTier = tiers.find((t) => t.state !== 'sold-out') ?? tiers[0];
 const ticketDates = home.dates.filter((d) => /ticket|registration|Devoxx Greece/i.test(d.what));
 ---
 <Base
   title="Tickets"
   current="Tickets"
-  description={`Tickets for ${site.name}, ${e.dates} in Athens: three batches from €${tiers[0].price} + VAT, what every ticket includes, and how teams can buy.`}
+  description={`Tickets for ${site.name}, ${e.dates} in Athens: prices from €${withVat(nextTier.price, vat)} with VAT, what each batch includes, and how teams can buy.`}
 >
   <section class="section">
     <div class="container">
       <SectionTitle caption={`${e.dates} · ${e.venueShort}`} title="Tickets" level="h1" />
       <div class="prose">
         <p>One ticket covers all three days of {site.name}. Tickets are sold in three batches, and each batch costs more than the one before, so the earlier you buy, the less you pay.</p>
-        <p>Prices exclude Greek VAT at {vat}%, which is charged to every attendee, including those travelling from abroad.</p>
+        <p>Prices include Greek VAT at {vat}%, which is charged to every attendee, including those travelling from abroad. The price without VAT is shown under each total.</p>
       </div>
     </div>
   </section>
@@ -37,10 +38,10 @@ const ticketDates = home.dates.filter((d) => /ticket|registration|Devoxx Greece/
       <SectionTitle caption="What you pay" title="Prices with VAT" />
       <div class="prose">
         <table class="price-table">
-          <thead><tr><th>Ticket</th><th>On sale</th><th>Price</th><th>With {vat}% VAT</th></tr></thead>
+          <thead><tr><th>Ticket</th><th>On sale</th><th>Without VAT</th><th>With {vat}% VAT</th></tr></thead>
           <tbody>
             {tiers.map((t) => (
-              <tr><td>{t.name}</td><td>{t.status}</td><td>€{t.price}</td><td>€{withVat(t.price, vat)}</td></tr>
+              <tr><td>{t.name}</td><td>{t.status}</td><td>{t.from && 'From '}€{t.price}</td><td>{t.from && 'From '}€{withVat(t.price, vat)}</td></tr>
             ))}
           </tbody>
         </table>

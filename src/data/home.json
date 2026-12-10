@@ -166,8 +166,6 @@
     "vat": 24,
     "common": [
       "Access to all days of the main event (April 15th to 17th, 2027)",
-      "Coffee, snacks and light lunch on all days",
-      "Devoxx t-shirt + our swag",
       "Sponsors gift bag",
       "Named badge"
     ],
@@ -179,6 +177,8 @@
         "state": "sold-out",
         "status": "Sold out",
         "extra": [
+          "Coffee, snacks and light lunch on all days",
+          "Devoxx t-shirt + our swag",
           "Only 100 tickets available",
           "No refund"
         ],
@@ -188,10 +188,16 @@
       {
         "name": "Early Bird",
         "caption": "3 day conference ticket. Our early bird at a low price for our early adopters.",
-        "price": "240",
+        "price": "200",
+        "from": true,
         "state": "upcoming",
         "status": "From mid December",
         "extra": [
+          "Coffee and snacks on all days",
+          "Light lunch on the last day",
+          "Optional light lunch on days 1 and 2",
+          "Our swag",
+          "Optional official merch",
           "Only 100 tickets available",
           "No refund"
         ],
@@ -200,10 +206,16 @@
       {
         "name": "Standard",
         "caption": "3 day conference ticket. Our standard ticket price for those who want to wait for the full list of speakers first.",
-        "price": "300",
+        "price": "260",
+        "from": true,
         "state": "upcoming",
         "status": "From 23 January",
         "extra": [
+          "Coffee and snacks on all days",
+          "Light lunch on the last day",
+          "Optional light lunch on days 1 and 2",
+          "Our swag",
+          "Optional official merch",
           "Student and Group discounts available",
           "No refund"
         ],
