@@ -260,6 +260,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tier-price b { font-size: 60px; font-weight: 400; line-height: 1; }
 .tier-price .tier-net { margin-top: 8px; font-family: var(--info); font-size: 16px; opacity: .8; }
 .tier-price .tier-from.is-blank { visibility: hidden; }
+.tier.is-sold-out .tier-from { border-color: currentColor; color: inherit; }
 .tier.is-sold-out .tier-price b { text-decoration: line-through; }
 .checks { flex: 1; font-size: 16px; }
 .checks li { position: relative; margin-bottom: 10px; padding-left: 30px; }

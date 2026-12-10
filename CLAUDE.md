@@ -138,7 +138,8 @@ closing cards.
   `sold-out`, and update `status` and `cta`. Only `on-sale` gets a live buy button; `state` also
   drives schema.org availability. While no tier is `on-sale`, the header and hero buttons link to `/tickets/` instead of Eventora, the Tickets page hides its Eventora button, and the homepage ticket caption names the next `upcoming` tier; all of this switches back once a tier is `on-sale`. Prices are written without VAT; the VAT rate is `tickets.vat` and
   `withVat()` computes the total where needed. Update `site.announcement` to match, and the FAQ prices
-  if they changed.
+  if they changed. `"from": true` on a tier marks its price as a starting price: a From chip on the card, and
+  "From" in the Tickets page price table; the FAQ says "from" by hand.
 - **Key dates:** `home.dates`; `done: true` marks a date as passed (gold marker on the timeline).
   Nothing sets it automatically. An optional `was` shows an earlier date struck through before `when`
   (used for an extended deadline).
