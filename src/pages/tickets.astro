@@ -9,12 +9,13 @@ import { url, withVat } from '../lib.js';
 const e = site.event;
 const { tiers, vat } = home.tickets;
 const onSale = tiers.some((t) => t.state === 'on-sale');
+const nextTier = tiers.find((t) => t.state !== 'sold-out') ?? tiers[0];
 const ticketDates = home.dates.filter((d) => /ticket|registration|Devoxx Greece/i.test(d.what));
 ---
 <Base
   title="Tickets"
   current="Tickets"
-  description={`Tickets for ${site.name}, ${e.dates} in Athens: three batches from €${tiers[0].price} + VAT, what every ticket includes, and how teams can buy.`}
+  description={`Tickets for ${site.name}, ${e.dates} in Athens: prices from €${withVat(nextTier.price, vat)} with VAT, what each batch includes, and how teams can buy.`}
 >
   <section class="section">
     <div class="container">
