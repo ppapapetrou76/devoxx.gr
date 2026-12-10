@@ -166,8 +166,6 @@
     "vat": 24,
     "common": [
       "Access to all days of the main event (April 15th to 17th, 2027)",
-      "Coffee, snacks and light lunch on all days",
-      "Devoxx t-shirt + our swag",
       "Sponsors gift bag",
       "Named badge"
     ],
@@ -179,6 +177,8 @@
         "state": "sold-out",
         "status": "Sold out",
         "extra": [
+          "Coffee, snacks and light lunch on all days",
+          "Devoxx t-shirt + our swag",
           "Only 100 tickets available",
           "No refund"
         ],
@@ -192,6 +192,11 @@
         "state": "upcoming",
         "status": "From mid December",
         "extra": [
+          "Coffee and snacks on all days",
+          "Light lunch on the last day",
+          "Optional light lunch on days 1 and 2",
+          "Our swag",
+          "Optional official merch",
           "Only 100 tickets available",
           "No refund"
         ],
@@ -204,6 +209,11 @@
         "state": "upcoming",
         "status": "From 23 January",
         "extra": [
+          "Coffee and snacks on all days",
+          "Light lunch on the last day",
+          "Optional light lunch on days 1 and 2",
+          "Our swag",
+          "Optional official merch",
           "Student and Group discounts available",
           "No refund"
         ],
