@@ -255,9 +255,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tier-body { display: flex; flex-direction: column; gap: 22px; flex: 1; padding: 28px 28px 30px; }
 .tier-price { text-align: center; }
 .tier-price p { margin: 0; }
+.tier-price .tier-from { display: inline-block; margin-bottom: 10px; padding: 2px 12px; border: 1px solid var(--gold); border-radius: 27px; color: var(--gold); font-family: var(--info); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
 .tier-price span { font-size: 26px; vertical-align: top; }
 .tier-price b { font-size: 60px; font-weight: 400; line-height: 1; }
 .tier-price .tier-net { margin-top: 8px; font-family: var(--info); font-size: 16px; opacity: .8; }
+.tier-price .tier-from.is-blank { visibility: hidden; }
 .tier.is-sold-out .tier-price b { text-decoration: line-through; }
 .checks { flex: 1; font-size: 16px; }
 .checks li { position: relative; margin-bottom: 10px; padding-left: 30px; }

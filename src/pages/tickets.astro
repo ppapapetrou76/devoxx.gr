@@ -41,7 +41,7 @@ const ticketDates = home.dates.filter((d) => /ticket|registration|Devoxx Greece/
           <thead><tr><th>Ticket</th><th>On sale</th><th>Without VAT</th><th>With {vat}% VAT</th></tr></thead>
           <tbody>
             {tiers.map((t) => (
-              <tr><td>{t.name}</td><td>{t.status}</td><td>€{t.price}</td><td>€{withVat(t.price, vat)}</td></tr>
+              <tr><td>{t.name}</td><td>{t.status}</td><td>{t.from && 'From '}€{t.price}</td><td>{t.from && 'From '}€{withVat(t.price, vat)}</td></tr>
             ))}
           </tbody>
         </table>

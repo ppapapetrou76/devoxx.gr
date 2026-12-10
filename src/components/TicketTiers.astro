@@ -16,6 +16,9 @@ const { vat } = home.tickets;
       </div>
       <div class="tier-body">
         <div class="tier-price">
+          {t.from
+            ? <p class="tier-from">From</p>
+            : <p class="tier-from is-blank" aria-hidden="true">From</p>}
           <p><span>EUR</span> <b>{withVat(t.price, vat)}</b></p>
           <p class="tier-net">EUR {t.price} + {vat}% VAT</p>
         </div>
