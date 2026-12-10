@@ -11,6 +11,14 @@ export const withBase = (html) =>
         .replace(/url\(\/(?!\/)/g, `url(${base}/`)
     : html;
 
+// Speakers (src/data/speakers.json). Card anchors on the Speakers page are prefixed so a slug can
+// never clash with an id of the page itself; initials stand in for a missing photo.
+export const speakerAnchor = (s) => `speaker-${s.slug}`;
+export const speakerInitials = (s) =>
+  [s.firstName, s.lastName].filter(Boolean).map((w) => w.match(/\p{L}/u)?.[0] ?? '').join('').toUpperCase();
+// JSON for a <script type="application/ld+json"> element: "<" is escaped so speaker text can't close it.
+export const jsonLdText = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+
 export const isExternal = (path) => /^https?:/.test(path);
 
 // Ticket price including Greek VAT, e.g. "223.20".

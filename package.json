@@ -3,12 +3,16 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "fetch-assets": "node scripts/fetch-assets.mjs",
-    "webp": "node scripts/webp.mjs"
+    "webp": "node scripts/webp.mjs",
+    "sync-speakers": "node scripts/sync-speakers.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

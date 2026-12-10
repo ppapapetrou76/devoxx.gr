@@ -4,10 +4,14 @@ import SectionTitle from '../components/SectionTitle.astro';
 import site from '../data/site.json';
 import home from '../data/home.json';
 import committee from '../data/committee.json';
+import speakerData from '../data/speakers.json';
 import TicketTiers from '../components/TicketTiers.astro';
-import { url, ticketOffers } from '../lib.js';
+import { url, ticketOffers, speakerAnchor, speakerInitials, jsonLdText } from '../lib.js';
 
 const e = site.event;
+const { speakers } = speakerData;
+// The homepage shows up to this many speakers; the Speakers page lists them all.
+const speakersShown = speakers.slice(0, 12);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -20,6 +24,13 @@ const jsonLd = {
   location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', streetAddress: e.address, addressLocality: e.city, addressCountry: e.country } },
   organizer: { '@type': 'Organization', name: 'SoftConf', url: Astro.site },
   offers: ticketOffers(home.tickets, e),
+  ...(speakers.length ? {
+    performer: speakers.map((s) => ({
+      '@type': 'Person',
+      name: s.name,
+      url: new URL(url(`/speakers/#${speakerAnchor(s)}`), Astro.site).href,
+    })),
+  } : {}),
   image: new URL(url(site.hero.image), Astro.site),
   url: Astro.site,
 };
@@ -32,7 +43,7 @@ const ticketsCaption = onSaleTier || !nextTier
   : `Next batch: ${nextTier.name}, ${nextTier.status[0].toLowerCase()}${nextTier.status.slice(1)}`;
 ---
 <Base current="Home">
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script slot="head" type="application/ld+json" set:html={jsonLdText(jsonLd)} />
 
   <!-- Hero -->
   <section class="hero">
@@ -130,8 +141,31 @@ const ticketsCaption = onSaleTier || !nextTier
     </div>
   </section>
 
+  <!-- Confirmed speakers (src/data/speakers.json); hidden until the first one is announced -->
+  {speakers.length > 0 && (
+    <section class="section" id="speakers">
+      <div class="container">
+        <SectionTitle caption={`${speakers.length} confirmed so far, with more to come`} title="Speakers" />
+        <ul class="people">
+          {speakersShown.map((s) => (
+            <li>
+              <a href={url(`/speakers/#${speakerAnchor(s)}`)}>
+                {s.photo
+                  ? <img src={url(s.photo)} alt="" width="118" height="118" loading="lazy" />
+                  : <span class="speaker-initials" aria-hidden="true">{speakerInitials(s)}</span>}
+                <strong>{s.name}</strong>
+                {s.company && <span class="caption">{s.company}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="center"><a class="btn btn-line" href={url('/speakers/')}>{speakers.length > speakersShown.length ? `See all ${speakers.length} speakers` : 'Meet the speakers'}</a></p>
+      </div>
+    </section>
+  )}
+
   <!-- Atmosphere -->
-  <section class="section section-dark" id="speakers">
+  <section class="section section-dark" id="atmosphere">
     <div class="container">
       <SectionTitle caption="Photos and video from previous editions" title="The Devoxx Greece atmosphere" light />
       <div class="mosaic">

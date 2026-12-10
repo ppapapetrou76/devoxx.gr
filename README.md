@@ -27,8 +27,9 @@ npm run webp -- --square 240 public/images/committee/jane-doe.jpg # committee ph
 | Menu, announcement bar, hero text, stats, footer links, event dates and links | `src/data/site.json` |
 | Homepage content: session types, tracks, photos, important dates, tickets, sponsors, venue | `src/data/home.json` |
 | Program committee (name, title, photo, bio) | `src/data/committee.json` |
+| Confirmed speakers (synced daily from the CFP app; change them there) | `src/data/speakers.json` |
 | Homepage layout | `src/pages/index.astro` |
-| Team, Sponsorships and Press Kit pages | `src/pages/team.astro`, `sponsorships.astro`, `press-kit.astro` |
+| Team, Speakers, Sponsorships and Press Kit pages | `src/pages/team.astro`, `speakers.astro`, `sponsorships.astro`, `press-kit.astro` |
 | Text pages (FAQ, Code of Conduct, ...): one HTML file each, the file name is the URL | `src/content/pages/` |
 | Text page titles | `src/data/pages.json` |
 | Header, footer, `<head>` | `src/layouts/Base.astro` |
@@ -40,6 +41,16 @@ Common edits:
 - **Ticket batch changes:** in `src/data/home.json` set the tier's `state` to `on-sale`, `upcoming` or `sold-out` and update `status` and `cta`. Update `announcement` in `src/data/site.json` to match.
 - **New sponsor:** add it under `sponsors.tiers` in `src/data/home.json`, e.g. `{ "name": "Platinum", "sponsors": [{ "name": "Acme", "logo": "/images/sponsors/acme.png", "href": "https://acme.example" }] }`.
 - **New text page:** drop `my-page.html` in `src/content/pages/` and add its title to `src/data/pages.json`. It is served at `/my-page/`.
+
+## Contributing
+
+- Use Node 22.23.4 or newer (`nvm install` reads `.nvmrc` and gets the latest 22).
+- Never push to `main`: every push there deploys straight to production.
+- Work on a branch and open a pull request. The PR template has a short checklist.
+- The **Build** check runs `npm run build` on every pull request and must pass.
+- Pull requests are squash-merged. Titles are short imperative sentences ("Add Tickets page").
+- Claude Code users get shared project settings from `.claude/settings.json` and the dev server preview
+  from `.claude/launch.json`. Put personal overrides in `.claude/settings.local.json`, which is not committed.
 
 ## Deploy
 
