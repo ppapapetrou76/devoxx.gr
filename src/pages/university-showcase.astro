@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import site from '../data/site.json';
+import { url } from '../lib.js';
+
+const email = site.contact.general;
+---
+<Base
+  title="University Showcase"
+  description={`Students present their thesis or project at ${site.name}. Eligibility, application process, benefits and key dates for students and professors.`}
+>
+  <div class="showcase">
+  <section class="section">
+    <div class="container">
+      <SectionTitle caption={site.name} title="University Showcase" level="h1" />
+      <div class="prose">
+        <p>The University Showcase gives students the opportunity to present their thesis or project to software engineers and companies at {site.name}.</p>
+        <p>It was held successfully at Voxxed Days Thessaloniki in November 2026, where we received more than 30 student applications.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-grey">
+    <div class="container">
+      <SectionTitle title="Presentations" />
+      <ul class="card-grid">
+        <li class="card card-grey"><h3>Duration</h3><p>15 minutes, including questions.</p></li>
+        <li class="card card-grey"><h3>Language</h3><p>English.</p></li>
+        <li class="card card-grey"><h3>Places</h3><p>8 to 12 presentations, with a maximum of two per institution.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionTitle caption="For students" title="Eligibility" />
+      <div class="prose">
+        <p>The Showcase is open to undergraduate and postgraduate students, and to those who graduated within the last 12 months. You may apply individually or as a team of up to three. Every application requires the approval of a supervising professor.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-grey">
+    <div class="container">
+      <SectionTitle caption="For students" title="Application process" />
+      <div class="prose">
+        <ol>
+          <li>Submit your application with the approval of your supervising professor.</li>
+          <li>Reviewers assess each application for technical depth, relevance to software engineering, originality and clarity. The highest-rated applications are selected.</li>
+          <li>Selected presenters confirm their participation and attend an online preparation session.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionTitle caption="For students" title="Benefits for presenters" />
+      <ul class="card-grid">
+        <li class="card card-grey"><h3>Conference ticket</h3><p>Admission to all three days of the conference.</p></li>
+        <li class="card card-grey"><h3>Program listing</h3><p>Your presentation appears in the conference program.</p></li>
+        <li class="card card-grey"><h3>Feedback</h3><p>Comments on your work from the reviewers.</p></li>
+        <li class="card card-grey"><h3>Certificate and recording</h3><p>A certificate of participation and, with your consent, a recording of your presentation.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section-grey">
+    <div class="container">
+      <SectionTitle caption="For professors" title="Role of professors" />
+      <div class="prose">
+        <ol>
+          <li>Confirm your interest by email at <a href={url(`mailto:${email}`)}>{email}</a>.</li>
+          <li>Propose students or teams from your department or laboratory.</li>
+          <li>Share the application link, which we will send on 11 January 2027.</li>
+          <li>Approve your students’ applications before they are submitted.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionTitle caption="For professors" title="Benefits for professors" />
+      <ul class="card-grid">
+        <li class="card card-grey"><h3>Recognition</h3><p>Your laboratory is named in the conference program.</p></li>
+        <li class="card card-grey"><h3>Conference ticket</h3><p>A complimentary ticket for each participating professor.</p></li>
+        <li class="card card-grey"><h3>After the conference</h3><p>Photographs and a letter of appreciation.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section-grey">
+    <div class="container">
+      <SectionTitle title="Key dates" />
+      <ol class="timeline">
+        <li><strong>11 January 2027</strong><span>Applications open</span></li>
+        <li><strong>5 March 2027</strong><span>Applications close</span></li>
+        <li><strong>17 March 2027</strong><span>Results announced</span></li>
+        <li><strong>26 March 2027</strong><span>Participation confirmed</span></li>
+        <li><strong>8 April 2027</strong><span>Online preparation session</span></li>
+        <li><strong>16 April 2027</strong><span>University Showcase</span></li>
+      </ol>
+      <div class="prose enquiries">
+        <p>For enquiries, please contact <a href={url(`mailto:${email}`)}>{email}</a>.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+</Base>
+
+<style>
+  /* This page uses the full container width; other text pages keep the narrow column. */
+  .showcase .prose { max-width: none; }
+  .showcase .card-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .enquiries { margin-top: 32px; }
+</style>
