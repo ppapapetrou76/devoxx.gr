@@ -123,8 +123,8 @@
     },
     {
       "when": "4 December",
-      "was": "End of November",
-      "what": "Call for Papers closes (extended)"
+      "done": true,
+      "what": "Call for Papers closed"
     },
     {
       "when": "Mid December",
@@ -245,10 +245,10 @@
         "style": "gold"
       },
       {
-        "title": "Speak at Devoxx Greece",
-        "text": "The Call for Papers is extended until Friday 4 December.",
-        "cta": "Submit a talk",
-        "href": "https://dvgr27.cfp.dev/",
+        "title": "Meet the speakers",
+        "text": "The Call for Papers is closed. See who is confirmed so far; more are added as the program comes together.",
+        "cta": "See the speakers",
+        "href": "/speakers/",
         "style": "dark"
       }
     ]

@@ -9,6 +9,7 @@ import TicketTiers from '../components/TicketTiers.astro';
 import { url, ticketOffers, speakerAnchor, speakerInitials, jsonLdText } from '../lib.js';
 
 const e = site.event;
+const cfpOpen = new Date(e.cfpCloses) > new Date();
 const { speakers } = speakerData;
 // The homepage shows up to this many speakers; the Speakers page lists them all.
 const speakersShown = speakers.slice(0, 12);
@@ -62,7 +63,9 @@ const ticketsCaption = onSaleTier || !nextTier
           {onSaleTier
             ? <a class="btn btn-gold" href={e.tickets} target="_blank" rel="noopener">Get tickets</a>
             : <a class="btn btn-gold" href={url('/tickets/')}>Tickets</a>}
-          <a class="btn btn-line-light" href={e.cfp} target="_blank" rel="noopener">Submit a talk</a>
+          {cfpOpen
+            ? <a class="btn btn-line-light" href={e.cfp} target="_blank" rel="noopener">Submit a talk</a>
+            : <a class="btn btn-line-light" href={url('/speakers/')}>Meet the speakers</a>}
         </div>
         <div class="countdown" data-countdown={e.countdownTo}>
           <div class="countdown-text">
@@ -284,7 +287,7 @@ const ticketsCaption = onSaleTier || !nextTier
           <li>
             <h3>{c.title}</h3>
             <p>{c.text}</p>
-            <a class:list={['btn', `btn-${c.style}`]} href={c.href} target="_blank" rel="noopener">{c.cta}</a>
+            <a class:list={['btn', `btn-${c.style}`]} href={url(c.href)} {...(c.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' })}>{c.cta}</a>
           </li>
         ))}
       </ul>
