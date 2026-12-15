@@ -128,6 +128,7 @@
     },
     {
       "when": "Mid December",
+      "done": true,
       "what": "First speakers announced, Early Bird tickets open"
     },
     {
@@ -190,8 +191,8 @@
         "caption": "3 day conference ticket. Our early bird at a low price for our early adopters.",
         "price": "190",
         "from": true,
-        "state": "upcoming",
-        "status": "From mid December",
+        "state": "on-sale",
+        "status": "On sale now",
         "extra": [
           "Coffee and snacks on all days",
           "Light lunch on the last day",
@@ -201,7 +202,8 @@
           "Only 100 tickets available",
           "No refund"
         ],
-        "cta": "Opens mid December"
+        "cta": "Join now!",
+        "validFrom": "2026-12-15"
       },
       {
         "name": "Standard",
