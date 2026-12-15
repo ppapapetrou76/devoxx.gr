@@ -202,7 +202,8 @@
           "Only 100 tickets available",
           "No refund"
         ],
-        "cta": "Join now!"
+        "cta": "Join now!",
+        "validFrom": "2026-12-15"
       },
       {
         "name": "Standard",
