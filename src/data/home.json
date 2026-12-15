@@ -178,7 +178,7 @@
         "status": "Sold out",
         "extra": [
           "Coffee, snacks and light lunch on all days",
-          "Devoxx t-shirt + our swag",
+          "Our swag",
           "Only 100 tickets available",
           "No refund"
         ],
@@ -188,7 +188,7 @@
       {
         "name": "Early Bird",
         "caption": "3 day conference ticket. Our early bird at a low price for our early adopters.",
-        "price": "200",
+        "price": "190",
         "from": true,
         "state": "upcoming",
         "status": "From mid December",

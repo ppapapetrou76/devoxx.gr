@@ -11,7 +11,7 @@ import { url, isExternal } from '../lib.js';
 const { title, description = site.description, current = '', noindex = false } = Astro.props;
 const pageTitle = title ? `${title} – ${site.name}` : site.homeTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// With no batch on sale, the header button leads to the Tickets page instead of Eventora.
+// With no batch on sale, the header button leads to the Tickets page instead of TicketLens.
 const onSale = home.tickets.tiers.some((t) => t.state === 'on-sale');
 const ext = (href) => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {});
 ---
