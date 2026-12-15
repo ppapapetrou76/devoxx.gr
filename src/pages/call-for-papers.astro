@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import site from '../data/site.json';
 import home from '../data/home.json';
+import { url } from '../lib.js';
 
 const e = site.event;
 // Keynotes are not submitted through the CFP.
@@ -12,7 +13,9 @@ const open = new Date(e.cfpCloses) > new Date();
 <Base
   title="Call for Papers"
   current="CFP"
-  description={`Speak at ${site.name} in Athens, ${e.dates}: session formats, the nine tracks, what speakers get and how to submit a talk.`}
+  description={open
+    ? `Speak at ${site.name} in Athens, ${e.dates}: session formats, the nine tracks, what speakers get and how to submit a talk.`
+    : `The Call for Papers for ${site.name} in Athens, ${e.dates}, is closed. See the session formats, the nine tracks and what speakers get.`}
 >
   <section class="section">
     <div class="container">
@@ -30,7 +33,7 @@ const open = new Date(e.cfpCloses) > new Date();
           <a class="btn btn-gold" href={e.cfp} target="_blank" rel="noopener">Submit a talk</a>
         </div>
         <div class="cfp-closed" hidden={open}>
-          <p><strong>The Call for Papers for {site.name} is closed.</strong> The first speakers are announced in mid-December. Subscribe to hear when the program and the next Call for Papers open.</p>
+          <p><strong>The Call for Papers for {site.name} is closed.</strong> The program committee is reviewing the submissions. Confirmed speakers appear on the <a href={url('/speakers/')}>Speakers page</a> as they are announced. Subscribe to hear when the program is live.</p>
           <a class="btn btn-gold" href={e.newsletter} target="_blank" rel="noopener">Subscribe to updates</a>
         </div>
       </div>
