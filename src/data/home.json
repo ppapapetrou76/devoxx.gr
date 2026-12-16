@@ -208,7 +208,7 @@
       {
         "name": "Standard",
         "caption": "3 day conference ticket. Our standard ticket price for those who want to wait for the full list of speakers first.",
-        "price": "260",
+        "price": "250",
         "from": true,
         "state": "upcoming",
         "status": "From 23 January",
