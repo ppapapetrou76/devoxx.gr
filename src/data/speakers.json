@@ -2,6 +2,32 @@
   "source": "https://dvgr27.cfp.dev/api/public",
   "speakers": [
     {
+      "id": 3355,
+      "slug": "alain-chautard",
+      "name": "Alain Chautard",
+      "firstName": "Alain",
+      "lastName": "Chautard",
+      "company": "Angular Training",
+      "photo": "/images/speakers/alain-chautard.webp",
+      "photoSource": "https://lh3.googleusercontent.com/a/ACg8ocLtqV6w55zJovxsp1OQcct4d7YSqjZvggwccpgUzLksmIc=s96-c",
+      "bio": [
+        "Alain is a Google Developer Expert in Angular and AI for Web Developers. His daily mission is to help development teams adopt Angular and build at scale with the framework. He has taught Angular to thousands of developers on all six continents!",
+        "A world traveler and photographer, Alain is also an international conference speaker and a published author of several video courses with LinkedIn Learning."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/achautard/",
+        "x": "https://x.com/alainchautard"
+      },
+      "talks": [
+        {
+          "id": 3304,
+          "title": "WebMCP: Turning Your Web App into a Tool for AI Agents",
+          "track": "Front-end & UX",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
       "id": 4306,
       "slug": "sarah-drasner",
       "name": "Sarah Drasner",
@@ -49,6 +75,34 @@
           "id": 9851,
           "title": "TBA session by Marianne",
           "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 2213,
+      "slug": "dennis-nerush",
+      "name": "Dennis Nerush",
+      "firstName": "Dennis",
+      "lastName": "Nerush",
+      "company": "Elementor",
+      "photo": "/images/speakers/dennis-nerush.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-1d4aa4d7-4234-4d55-8f05-96ac7eba541b.jpg",
+      "bio": [
+        "Dennis Nerush is the VP of AI at Elementor, where he leads the company's AI strategy and guides teams integrating AI technologies to enhance productivity while preserving human creativity and accountability.",
+        "With over 15 years of experience as a developer, manager, and adviser across technology companies and startups, Dennis has founded dozens of teams and mentored more than 100 managers. His work focuses on practical AI adoption, engineering leadership, and building people-first cultures rooted in continuous learning.",
+        "An international conference speaker and writer, Dennis shares practical insights on AI integration, leadership, and team performance. He is passionate about helping engineers and leaders develop the skills and confidence to succeed as human and AI collaboration reshapes software development.",
+        "In his free time, Dennis loves cooking and spending time with his kids. His main goal is to help people reach the next level."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/dennis-nerush/",
+        "x": "https://x.com/DennisNerush"
+      },
+      "talks": [
+        {
+          "id": 2365,
+          "title": "AI Ruined Engineering Interviews. Now What?",
+          "track": "People, Practices & Career",
           "sessionType": "Conference"
         }
       ]
