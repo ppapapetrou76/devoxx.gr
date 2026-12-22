@@ -30,6 +30,7 @@ npm run webp -- --square 240 public/images/committee/jane-doe.jpg # committee ph
 | Confirmed speakers (synced daily from the CFP app; change them there) | `src/data/speakers.json` |
 | Homepage layout | `src/pages/index.astro` |
 | Team, Speakers, Sponsorships and Press Kit pages | `src/pages/team.astro`, `speakers.astro`, `sponsorships.astro`, `press-kit.astro` |
+| The page of each speaker (`/speakers/<slug>/`) | `src/pages/speakers/[slug].astro` |
 | Text pages (FAQ, Code of Conduct, ...): one HTML file each, the file name is the URL | `src/content/pages/` |
 | Text page titles | `src/data/pages.json` |
 | Header, footer, `<head>` | `src/layouts/Base.astro` |

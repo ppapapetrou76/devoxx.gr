@@ -14,6 +14,15 @@ export const withBase = (html) =>
 // Speakers (src/data/speakers.json). Card anchors on the Speakers page are prefixed so a slug can
 // never clash with an id of the page itself; initials stand in for a missing photo.
 export const speakerAnchor = (s) => `speaker-${s.slug}`;
+export const speakerPath = (s) => `/speakers/${s.slug}/`;
+export const speakerNetworks = [
+  ['linkedin', 'LinkedIn'],
+  ['x', 'X'],
+  ['bluesky', 'Bluesky'],
+  ['mastodon', 'Mastodon'],
+];
+// Talk titles still marked "TBA" in the CFP app are shown as "Talk title to be announced".
+export const talkAnnounced = (title) => Boolean(title) && !/^\s*TBA\b/i.test(title);
 export const speakerInitials = (s) =>
   [s.firstName, s.lastName].filter(Boolean).map((w) => w.match(/\p{L}/u)?.[0] ?? '').join('').toUpperCase();
 // JSON for a <script type="application/ld+json"> element: "<" is escaped so speaker text can't close it.

@@ -40,10 +40,20 @@ a:hover { color: #ffd166; }
 .people a:hover strong { color: var(--gold); }
 .bio .bio-text p { color: #dedad2; }
 .bio h2 { color: #fff; }
-.speaker-talks { color: var(--text); }
-.speaker-talks span { color: var(--soft); }
 .speaker-track { background: var(--edge); color: var(--text); }
 .speaker-initials { background: var(--edge); }
+.sp-search label, .sp-count, .sp-card-talk.is-tba, .profile-talks .is-tba, .profile-next span { color: var(--soft); }
+.sp-search input, .sp-search select { border-color: var(--edge); background: var(--panel); color: var(--text); }
+.sp-none button { color: var(--gold); }
+.sp-card a, .profile-talks li { border-color: var(--edge); background: var(--panel); }
+.sp-card a, .sp-card a:hover { color: var(--text); }
+.sp-card a:hover { border-color: var(--gold); }
+.sp-card strong, .profile-talks strong, .profile-next b { color: #fff; }
+.sp-card .speaker-initials { background: #202020; }
+.profile-side h2, .profile-main h2 { color: var(--gold); }
+.profile-bio p { color: #dedad2; }
+.profile-next { border-top-color: var(--edge); }
+.profile-next a:hover b { color: var(--gold); }
 
 .venue-map { background: var(--panel); filter: invert(0.92) hue-rotate(180deg) saturate(0.7); }
 

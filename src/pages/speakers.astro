@@ -1,21 +1,18 @@
 ---
 // Confirmed speakers, from src/data/speakers.json (synced daily from the CFP app; see CLAUDE.md).
+// One card per speaker, linking to their page (speakers/[slug].astro).
 // Every speaker field is text the speaker wrote: render it as text, never with set:html.
 import Base from '../layouts/Base.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import data from '../data/speakers.json';
 import site from '../data/site.json';
-import { url, speakerAnchor as anchor, speakerInitials as initials, jsonLdText } from '../lib.js';
+import { url, speakerAnchor as anchor, speakerPath, speakerInitials as initials, talkAnnounced as announced, jsonLdText } from '../lib.js';
 
 const { speakers } = data;
-const networks = [
-  ['linkedin', 'LinkedIn'],
-  ['x', 'X'],
-  ['bluesky', 'Bluesky'],
-  ['mastodon', 'Mastodon'],
-];
-// Talk titles still marked "TBA" in the CFP app are shown as "Talk title to be announced".
-const announced = (title) => title && !/^\s*TBA\b/i.test(title);
+const tracksOf = (s) => [...new Set(s.talks.map((t) => t.track).filter(Boolean))];
+const tracks = [...new Set(speakers.flatMap(tracksOf))].sort((a, b) => a.localeCompare(b));
+const searchText = (s) =>
+  [s.name, s.company ?? '', ...s.talks.map((t) => t.title).filter(announced)].join(' ').toLowerCase();
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -27,7 +24,7 @@ const jsonLd = {
     item: {
       '@type': 'Person',
       name: s.name,
-      url: new URL(url(`/speakers/#${anchor(s)}`), Astro.site).href,
+      url: new URL(url(speakerPath(s)), Astro.site).href,
       ...(s.photo ? { image: new URL(url(s.photo), Astro.site).href } : {}),
       ...(s.company ? { worksFor: { '@type': 'Organization', name: s.company } } : {}),
       ...(Object.keys(s.links).length ? { sameAs: Object.values(s.links) } : {}),
@@ -48,45 +45,90 @@ const description = speakers.length
     <div class="container">
       <SectionTitle caption={caption} title="Speakers" level="h1" />
       {speakers.length > 0 ? (
-        <ul class="bios speakers">
-          {speakers.map((s) => (
-            <li class="card bio" id={anchor(s)}>
-              {s.photo
-                ? <img src={url(s.photo)} alt={s.name} width="110" height="110" loading="lazy" />
-                : <span class="speaker-initials" aria-hidden="true">{initials(s)}</span>}
-              <div>
-                <h2>{s.name}</h2>
-                {s.company && <p class="caption">{s.company}</p>}
-                {s.talks.length > 0 && (
-                  <ul class="speaker-talks">
+        <>
+          <form class="sp-search" role="search" hidden>
+            <div>
+              <label for="sp-q">Search by name, company or talk</label>
+              <input id="sp-q" type="search" autocomplete="off" />
+            </div>
+            <div>
+              <label for="sp-track">Filter by track</label>
+              <select id="sp-track">
+                <option value="">All tracks</option>
+                {tracks.map((t) => <option value={t}>{t}</option>)}
+              </select>
+            </div>
+          </form>
+          <p class="sp-count" aria-live="polite" hidden></p>
+          <ul class="cards">
+            {speakers.map((s) => (
+              <li class="sp-card" id={anchor(s)} data-search={searchText(s)} data-tracks={JSON.stringify(tracksOf(s))}>
+                <a href={url(speakerPath(s))}>
+                  {s.photo
+                    ? <img src={url(s.photo)} alt="" width="240" height="240" loading="lazy" />
+                    : <span class="speaker-initials" aria-hidden="true">{initials(s)}</span>}
+                  <span class="sp-card-body">
+                    <strong>{s.name}</strong>
+                    {s.company && <span class="caption">{s.company}</span>}
                     {s.talks.map((t) => (
-                      <li>
-                        {announced(t.title) ? <strong>{t.title}</strong> : <span>Talk title to be announced</span>}
-                        {t.track && <span class="speaker-track">{t.track}</span>}
-                      </li>
+                      announced(t.title)
+                        ? <span class="sp-card-talk">{t.title}</span>
+                        : <span class="sp-card-talk is-tba">Talk title to be announced</span>
                     ))}
-                  </ul>
-                )}
-                {s.bio.length > 0 && (
-                  <div class="bio-text">{s.bio.map((p) => <p>{p}</p>)}</div>
-                )}
-                {Object.keys(s.links).length > 0 && (
-                  <ul class="speaker-links">
-                    {networks.filter(([key]) => s.links[key]).map(([key, label]) => (
-                      <li><a href={s.links[key]} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} on ${label}`}>{label}</a></li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="sp-none" hidden>No speaker matches this search. <button type="button">Clear search</button></p>
+          <p class="speakers-more">More speakers are added as the program committee confirms them. <a href={url('/tickets/')}>Get your ticket</a></p>
+        </>
       ) : (
         <p class="speakers-empty">The program committee is reviewing the talks submitted to the Call for Papers. Confirmed speakers appear here as they are announced.</p>
-      )}
-      {speakers.length > 0 && (
-        <p class="speakers-more">More speakers are added as the program committee confirms them. <a href={url('/tickets/')}>Get your ticket</a></p>
       )}
     </div>
   </section>
 </Base>
+
+<script>
+  // Links to the old in-page anchors (/speakers/#speaker-<slug>) go to that speaker's page.
+  const linked = /^#speaker-/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+  const target = linked?.querySelector('a');
+  if (target instanceof HTMLAnchorElement) location.replace(target.href);
+
+  const form = document.querySelector('.sp-search');
+  const input = document.getElementById('sp-q');
+  const select = document.getElementById('sp-track');
+  const count = document.querySelector('.sp-count');
+  const none = document.querySelector('.sp-none');
+  const cards = [...document.querySelectorAll('.sp-card')].filter((el) => el instanceof HTMLElement);
+
+  if (form instanceof HTMLFormElement && input instanceof HTMLInputElement && select instanceof HTMLSelectElement
+    && count instanceof HTMLElement && none instanceof HTMLElement) {
+    const matches = (card, term, track) =>
+      (card.dataset.search ?? '').includes(term) && (!track || JSON.parse(card.dataset.tracks ?? '[]').includes(track));
+    const apply = () => {
+      const term = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const visible = matches(card, term, select.value);
+        card.classList.toggle('sp-hidden', !visible);
+        if (visible) shown += 1;
+      }
+      count.textContent = `Showing ${shown} of ${cards.length} speakers`;
+      none.hidden = shown > 0;
+    };
+    const clear = () => {
+      form.reset();
+      apply();
+      input.focus();
+    };
+    form.addEventListener('submit', (event) => event.preventDefault());
+    input.addEventListener('input', apply);
+    select.addEventListener('change', apply);
+    none.querySelector('button')?.addEventListener('click', clear);
+    form.hidden = false;
+    count.hidden = false;
+    apply();
+  }
+</script>

@@ -6,7 +6,7 @@ import home from '../data/home.json';
 import committee from '../data/committee.json';
 import speakerData from '../data/speakers.json';
 import TicketTiers from '../components/TicketTiers.astro';
-import { url, ticketOffers, speakerAnchor, speakerInitials, jsonLdText } from '../lib.js';
+import { url, ticketOffers, speakerPath, speakerInitials, jsonLdText } from '../lib.js';
 
 const e = site.event;
 const cfpOpen = new Date(e.cfpCloses) > new Date();
@@ -29,7 +29,7 @@ const jsonLd = {
     performer: speakers.map((s) => ({
       '@type': 'Person',
       name: s.name,
-      url: new URL(url(`/speakers/#${speakerAnchor(s)}`), Astro.site).href,
+      url: new URL(url(speakerPath(s)), Astro.site).href,
     })),
   } : {}),
   image: new URL(url(site.hero.image), Astro.site),
@@ -152,7 +152,7 @@ const ticketsCaption = onSaleTier || !nextTier
         <ul class="people">
           {speakersShown.map((s) => (
             <li>
-              <a href={url(`/speakers/#${speakerAnchor(s)}`)}>
+              <a href={url(speakerPath(s))}>
                 {s.photo
                   ? <img src={url(s.photo)} alt="" width="118" height="118" loading="lazy" />
                   : <span class="speaker-initials" aria-hidden="true">{speakerInitials(s)}</span>}

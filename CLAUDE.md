@@ -60,7 +60,7 @@ Node 22 is pinned in `.nvmrc` (Astro 7 needs 22.23.4 or newer, as `engines` in `
 | `src/pages/` | One `.astro` per page; `[slug].astro` renders the text pages; `robots.txt.js` |
 | `src/layouts/Base.astro` | `<head>` (title, meta, canonical, Open Graph), header, menu, footer, Metricool analytics |
 | `src/components/` | `SectionTitle` (house heading style) and `TicketTiers` (used on homepage and Tickets page) |
-| `src/lib.js` | `url()` / `withBase()` base-path helpers, `withVat()`, `ticketOffers()` for schema.org, speaker anchors and initials, `jsonLdText()` |
+| `src/lib.js` | `url()` / `withBase()` base-path helpers, `withVat()`, `ticketOffers()` for schema.org, speaker paths, anchors, initials and link labels, `talkAnnounced()`, `jsonLdText()` |
 | `src/styles/global.css`, `dark.css` | Base styles and the dark theme, which is loaded after it and is what ships |
 | `astro.config.mjs` | `site`, `base`, `trailingSlash: 'always'`, redirects from the old WordPress URLs, sitemap |
 | `public/images/` | All images, committed |
@@ -114,7 +114,7 @@ closing cards.
   point them at `.webp` without creating it first.
 - The homepage emits schema.org `Event` JSON-LD, with ticket offers built from `home.tickets` by
   `ticketOffers()` and performers from `speakers.json`; the Team page emits `Person` markup, and the
-  Speakers page an `ItemList` of `Person`. Keep them in step with the data.
+  Speakers page an `ItemList` of `Person`, and each speaker's page one `Person`. Keep them in step with the data.
 - Canonical, Open Graph and JSON-LD URLs are always `https` (`astro.config.mjs` forces it).
 - New pages are picked up by the sitemap automatically (the 404 page and redirect stubs are left
   out). `noindex` on `Base` adds a robots `noindex` meta tag instead of a canonical link; the 404 page
@@ -159,8 +159,13 @@ closing cards.
   photos and bios and merge it. To change a speaker, change them in the CFP app; a hand edit is
   overwritten by the next sync. Bios are plain-text paragraphs: render every speaker field as text,
   never with `set:html`, and write JSON-LD that holds them with `jsonLdText()` from `src/lib.js`, which escapes `<`.
-  The Speakers page (`speakers.astro`) shows them, replaces talk titles still starting with "TBA" with
-  "Talk title to be announced", and gives each card an anchor (`/speakers/#speaker-<slug>`).
+  The Speakers page (`speakers.astro`) shows one card per speaker, with a search box and a track filter
+  that an inline script adds (without JavaScript all cards are listed). Each card links to the speaker's
+  own page, `/speakers/<slug>/` (`speakers/[slug].astro`): photo, links, talks, bio, previous and next
+  speaker, and other speakers in the same track. Both replace talk titles still starting with "TBA"
+  with "Talk title to be announced". Cards keep the id `speaker-<slug>`, and the script sends an old
+  `/speakers/#speaker-<slug>` link on to that speaker's page. A speaker removed from the CFP app loses
+  their page at the next sync.
   The homepage Speakers section shows the first 12 and is hidden while there are none. The sync refuses a list that shrank below half (`-- --allow-drop` when run
   by hand accepts it), and `-- --refresh-photos` downloads every photo again. For a new edition,
   change the API address at the top of `scripts/sync-speakers.mjs` (`dvgr27` is this edition).
