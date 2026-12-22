@@ -25,7 +25,7 @@ const sameTrack = track
 const links = networks.filter(([key]) => s.links[key]);
 const titles = s.talks.map((t) => t.title).filter(announced);
 const who = s.company ? `${s.name} (${s.company})` : s.name;
-const description = `${who} speaks at ${site.name}, ${site.event.dates} at ${site.event.venue}, ${site.event.city}.${titles.length ? ` Talk: ${titles[0]}` : ''}`;
+const description = `${who} speaks at ${site.name}, ${site.event.dates} at ${site.event.venue}, ${site.event.city}.${titles.length ? ` Talk: ${titles[0]}${/[.!?]$/.test(titles[0]) ? '' : '.'}` : ''}`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -86,7 +86,7 @@ const jsonLd = {
         </div>
       </div>
       {speakers.length > 1 && (
-        <nav class="profile-next" aria-label="Speakers">
+        <nav class="profile-next" aria-label="Previous and next speaker">
           <a href={url(speakerPath(previous))}><span>Previous speaker</span><b>{previous.name}</b></a>
           <a href={url(speakerPath(next))}><span>Next speaker</span><b>{next.name}</b></a>
         </nav>
