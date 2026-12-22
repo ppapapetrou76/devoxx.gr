@@ -1,0 +1,116 @@
+---
+// One page per confirmed speaker, at /speakers/<slug>/ (src/data/speakers.json; see CLAUDE.md).
+// Every speaker field is text the speaker wrote: render it as text, never with set:html.
+import Base from '../../layouts/Base.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import data from '../../data/speakers.json';
+import site from '../../data/site.json';
+import { url, speakerPath, speakerInitials as initials, speakerNetworks as networks, talkAnnounced as announced, jsonLdText } from '../../lib.js';
+
+export function getStaticPaths() {
+  const { speakers } = data;
+  const at = (i) => speakers[(i + speakers.length) % speakers.length];
+  return speakers.map((speaker, i) => ({
+    params: { slug: speaker.slug },
+    props: { speaker, previous: at(i - 1), next: at(i + 1) },
+  }));
+}
+
+const { speaker: s, previous, next } = Astro.props;
+const { speakers } = data;
+const track = s.talks.find((t) => t.track)?.track;
+const sameTrack = track
+  ? speakers.filter((o) => o.slug !== s.slug && o.talks.some((t) => t.track === track)).slice(0, 6)
+  : [];
+const links = networks.filter(([key]) => s.links[key]);
+const titles = s.talks.map((t) => t.title).filter(announced);
+const who = s.company ? `${s.name} (${s.company})` : s.name;
+const description = `${who} speaks at ${site.name}, ${site.event.dates} at ${site.event.venue}, ${site.event.city}.${titles.length ? ` Talk: ${titles[0]}` : ''}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: s.name,
+  url: new URL(url(speakerPath(s)), Astro.site).href,
+  ...(s.photo ? { image: new URL(url(s.photo), Astro.site).href } : {}),
+  ...(s.company ? { worksFor: { '@type': 'Organization', name: s.company } } : {}),
+  ...(s.bio.length ? { description: s.bio.join('\n\n') } : {}),
+  ...(Object.keys(s.links).length ? { sameAs: Object.values(s.links) } : {}),
+};
+---
+<Base title={s.name} current="Speakers" description={description}>
+  <script slot="head" type="application/ld+json" set:html={jsonLdText(jsonLd)} />
+  <section class="section">
+    <div class="container">
+      <a class="profile-back" href={url('/speakers/')}>All speakers</a>
+      <div class="profile-title">
+        <SectionTitle caption={s.company} title={s.name} level="h1" />
+      </div>
+      <div class="profile">
+        <div class="profile-side">
+          {s.photo
+            ? <img src={url(s.photo)} alt={s.name} width="240" height="240" />
+            : <span class="speaker-initials" aria-hidden="true">{initials(s)}</span>}
+          {links.length > 0 && (
+            <>
+              <h2>Links</h2>
+              <ul class="speaker-links">
+                {links.map(([key, label]) => (
+                  <li><a href={s.links[key]} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} on ${label}`}>{label}</a></li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+        <div class="profile-main">
+          {s.talks.length > 0 && (
+            <>
+              <h2>{s.talks.length > 1 ? 'Talks' : 'Talk'}</h2>
+              <ul class="profile-talks">
+                {s.talks.map((t) => (
+                  <li>
+                    {announced(t.title) ? <strong>{t.title}</strong> : <span class="is-tba">Talk title to be announced</span>}
+                    {t.track && <span class="speaker-track">{t.track}</span>}
+                    {t.sessionType && <span class="speaker-track">{t.sessionType}</span>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {s.bio.length > 0 && (
+            <>
+              <h2>About {s.firstName || s.name}</h2>
+              <div class="profile-bio">{s.bio.map((p) => <p>{p}</p>)}</div>
+            </>
+          )}
+        </div>
+      </div>
+      {speakers.length > 1 && (
+        <nav class="profile-next" aria-label="Speakers">
+          <a href={url(speakerPath(previous))}><span>Previous speaker</span><b>{previous.name}</b></a>
+          <a href={url(speakerPath(next))}><span>Next speaker</span><b>{next.name}</b></a>
+        </nav>
+      )}
+    </div>
+  </section>
+  {sameTrack.length > 0 && (
+    <section class="section section-grey">
+      <div class="container">
+        <SectionTitle caption={track} title="More speakers in this track" />
+        <ul class="people">
+          {sameTrack.map((o) => (
+            <li>
+              <a href={url(speakerPath(o))}>
+                {o.photo
+                  ? <img src={url(o.photo)} alt="" width="118" height="118" loading="lazy" />
+                  : <span class="speaker-initials" aria-hidden="true">{initials(o)}</span>}
+                <strong>{o.name}</strong>
+                {o.company && <span class="caption">{o.company}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
