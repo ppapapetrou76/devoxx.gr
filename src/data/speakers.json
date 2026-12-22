@@ -2,6 +2,30 @@
   "source": "https://dvgr27.cfp.dev/api/public",
   "speakers": [
     {
+      "id": 5351,
+      "slug": "michelle-brenner",
+      "name": "Michelle Brenner",
+      "firstName": "Michelle",
+      "lastName": "Brenner",
+      "company": "Quill & Coin",
+      "photo": "/images/speakers/michelle-brenner.webp",
+      "photoSource": "https://lh3.googleusercontent.com/a/ACg8ocIXl_o5WCxNxRXwrLF-0q8p95aK0e51gkQfc0FKBmDoSPvgvS_T=s96-c",
+      "bio": [
+        "Michelle is a Senior Software Engineer with 16 years of professional experience. Art school graduate, from engineering support to Netflix through self-study. She thrives in technical leadership positions, solving unique business challenges with diverse teams. This includes platform infrastructure for fellow engineers, pipelines for VFX artists, and ordering systems for restaurateurs. Michelle is deeply passionate about contributing to the broader tech community, having spoken at 50+ conferences worldwide, coaching engineers, founders, and VCs, and offering thought leadership through her upcoming book, The Missing Cipher: The Field Guide for Senior Software Engineers (Packt), as well as podcasts, articles, classes, and videos to inspire, educate, and provide a warm welcome into a flourishing community."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/michellebrenner/"
+      },
+      "talks": [
+        {
+          "id": 5528,
+          "title": "Changing Your AI Leadership from Adoption to Impact",
+          "track": "People, Practices & Career",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
       "id": 3355,
       "slug": "alain-chautard",
       "name": "Alain Chautard",
@@ -49,6 +73,32 @@
           "id": 9616,
           "title": "TBA Session by Sarah Drasner",
           "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 5381,
+      "slug": "pasha-finkelshtein",
+      "name": "Pasha Finkelshtein",
+      "firstName": "Pasha",
+      "lastName": "Finkelshtein",
+      "company": "BellSoft",
+      "photo": "/images/speakers/pasha-finkelshtein.webp",
+      "photoSource": "https://lh3.googleusercontent.com/a/AAcHTtcuLRyrWkoIvc81qRYDiX5CLhZyxGaBf9AYd8IkpGk=s96-c",
+      "bio": [
+        "Pasha Finkelshteyn is a Developer Advocate at BellSoft and a member of the Java Community Process Executive Committee. Drawing on years of software engineering and technical leadership experience, he helps developers understand the JVM ecosystem and the tools built around it. Pasha primarily writes Java, contributes to and maintains open-source software, speaks at conferences, writes technical articles, creates technical videos for CyberJar, and works on far too many side projects."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/asm0dey/",
+        "x": "https://x.com/asm0di0",
+        "bluesky": "https://bsky.app/profile/asm0dey.site"
+      },
+      "talks": [
+        {
+          "id": 6015,
+          "title": "Crafting the Ultimate Docker Image for Java Applications",
+          "track": "Java Language & Platform",
           "sessionType": "Conference"
         }
       ]
@@ -129,6 +179,31 @@
           "id": 9615,
           "title": "TBA Harry Roberts Session TBA soon -",
           "track": "Front-end & UX",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 1552,
+      "slug": "diomidis-spinellis",
+      "name": "Diomidis Spinellis",
+      "firstName": "Diomidis",
+      "lastName": "Spinellis",
+      "company": "AUEB & TU Delft",
+      "photo": "/images/speakers/diomidis-spinellis.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-c27a47bb-d7c5-493b-87b8-30bd6a2ff552.jpg",
+      "bio": [
+        "Diomidis Spinellis is a Professor of Software Engineering in the Department of Management Science and Technology at the Athens University of Economics and Business, Greece, Professor of Software Analytics in the Department of Software Technology of the Delft University of Technology, and director of the Business Analytics Laboratory (BALab). His research interests include software engineering, IT security, and computing systems. He has written two award-winning, widely-translated books: Code Reading and Code Quality: The Open Source Perspective. His most recent book is Effective Debugging: 66 Specific Ways to Debug Software and Systems. Diomidis has also published more than 350 technical papers in journals and refereed conference proceedings, which have received more than 16000 citations. He served for two decades as a member of the IEEE Software editorial board, authoring the regular “Tools of the Trade” (2005–2014) and “Adventures in Code” (2023 until now) columns, and as the magazine’s Editor-in-Chief over the period 2015–2018. He has contributed code that ships with Apple’s macOS and BSD Unix and is the developer of the ai-cli-lib AI command-line copilot, git-issue, the Unix history repository, CScout, UMLGraph, dgsh, and other open-source software packages, libraries, and tools. Diomidis is a senior member of the ACM and the IEEE. In a previous life he was four times winner of the International Obfuscated C Code Contest. Nowadays he tries to keep his code boring."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/dspinellis/",
+        "bluesky": "https://bsky.app/profile/CoolSWEng.bsky.social"
+      },
+      "talks": [
+        {
+          "id": 6027,
+          "title": "Sed redux: Rewriting the Unix stream editor in Rust and optimizing its performance",
+          "track": "Architecture & Modernization",
           "sessionType": "Conference"
         }
       ]
