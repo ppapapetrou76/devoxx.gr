@@ -228,12 +228,18 @@ card shows its track and session type as tags. All API text is rendered as text.
 - Without JavaScript all three days are listed and a talk opens from its `#talk-<id>` link as a side sheet (CSS
   `:target`). With JavaScript one day shows at a time (from the hash, else today's date in Athens, else the first
   day), a talk opens in a `<dialog>` and its URL is shareable, and a track filter and an "On now" tag appear.
+- **Search.** With JavaScript and at least one placed talk, a "Search talks" box appears next to the track filter (neither is in
+  the HTML while no talk is placed, so the page then shows only the status line). It reads the text already on the page, the
+  talk cards and their sheets: title, speaker names and companies, track and description. Every word typed must match
+  somewhere; case, accents and Greek final sigma are ignored. While a query is typed, a list of matching talks across all
+  days replaces the day grids (day, time and room, a snippet when the match is only in the description); the track filter
+  narrows the list too. A result opens the same talk sheet. Choosing a day, or clearing the box (Escape does too), brings the
+  program back. Results are built with `textContent`, never `set:html`. Without JavaScript there is no box and everything is listed.
 - To test with placed talks, point the sync at last year's app in a temporary copy
   (`CFP_API=https://dvgr26.cfp.dev/api/public npm run sync-schedule -- --allow-drop`), then restore the file; don't commit it.
 
 ## Upcoming work
 
-- **Schedule search**: a search box on the Schedule page.
 - **Sponsor logos** in `home.sponsors.tiers` as sponsors sign.
 
 ## Writing style for site text

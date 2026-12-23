@@ -7,8 +7,25 @@
 .sch-days a b { font-weight: 500; }
 .sch-days a:hover { border-color: var(--gold); }
 .sch-days a[aria-current] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
-.sch-pick label { display: block; margin-bottom: 6px; font: 500 13px var(--info); color: var(--soft); }
+.sch-tools { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: end; }
+.sch-tools[hidden] { display: none; }
+.sch-find label, .sch-pick label { display: block; margin-bottom: 6px; font: 500 13px var(--info); color: var(--soft); }
+.sch-find input { width: 300px; max-width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); color: var(--text); font: 16px var(--info); -webkit-appearance: none; appearance: none; }
+.sch-find input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .sch-pick select { width: 300px; max-width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); color: var(--text); font: 16px var(--info); }
+.sch-found[hidden] { display: none; }
+.sch-found-count { margin: 0 0 14px; font: 15px var(--info); color: var(--soft); }
+.sch-found-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sch-found-row { position: relative; display: flex; flex-direction: column; padding: 13px 16px 14px; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); transition: border-color .15s; }
+.sch-found-row:hover { border-color: var(--gold); }
+.sch-found-title { color: #fff; font-size: 18px; line-height: 1.32; text-decoration: none; overflow-wrap: anywhere; }
+.sch-found-title::after { content: ''; position: absolute; inset: 0; border-radius: 4px; }
+.sch-found-title:focus-visible { outline: 0; }
+.sch-found-title:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sch-found-where { margin: 0 0 6px; font: 14px var(--info); color: var(--soft); font-variant-numeric: tabular-nums; }
+.sch-found-snip { margin: 0 0 9px; max-width: 68ch; font: 14px/1.5 var(--info); color: var(--text); overflow-wrap: anywhere; }
+.sch-found-snip mark { background: none; color: var(--gold); font-weight: 500; }
+.sch-searching .sch-day { display: none; }
 .sch-now { display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 27px; background: var(--gold); color: var(--ink); font: 500 12px/1.6 var(--info); white-space: nowrap; }
 .sch-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .sch-prose { max-width: 68ch; }
@@ -92,7 +109,7 @@ html:not(.sch-script) .sch-sheet:not([open]):target { display: block; position: 
   .sch-g-end { margin: 20px 0 0; }
 }
 @media (max-width: 760px) {
-  .sch-bar, .sch-pick, .sch-pick select { width: 100%; }
+  .sch-bar, .sch-tools, .sch-find, .sch-pick, .sch-find input, .sch-pick select { width: 100%; }
   .sch-days { width: 100%; }
   .sch-days a { flex: 1; padding: 6px 4px; flex-direction: column; line-height: 1.25; }
   .sch-sheet-in { padding: 24px 20px 40px; }
