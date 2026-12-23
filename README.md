@@ -8,6 +8,7 @@ Static version of the Devoxx Greece website, built with [Astro](https://astro.bu
 npm install
 npm run dev            # http://localhost:4321
 npm run build          # production build into dist/
+npm run dev:schedule   # dev server with the hidden Schedule page switched on
 ```
 
 The images are committed under `public/images/`. `npm run fetch-assets` downloads any image listed in `scripts/assets.txt` that is missing; the deploy workflow runs it as a safety net.
@@ -28,7 +29,7 @@ npm run webp -- --square 240 public/images/committee/jane-doe.jpg # committee ph
 | Homepage content: session types, tracks, photos, important dates, tickets, sponsors, venue | `src/data/home.json` |
 | Program committee (name, title, photo, bio) | `src/data/committee.json` |
 | Confirmed speakers (synced daily from the CFP app; change them there) | `src/data/speakers.json` |
-| Schedule (synced daily from the CFP app; not shown on the site yet) | `src/data/schedule.json` |
+| Schedule (synced daily from the CFP app; the page is hidden until `schedulePublished` in `site.json` is `true`) | `src/data/schedule.json`, page in `src/schedule/` |
 | Homepage layout | `src/pages/index.astro` |
 | Team, Speakers, Sponsorships and Press Kit pages | `src/pages/team.astro`, `speakers.astro`, `sponsorships.astro`, `press-kit.astro` |
 | The page of each speaker (`/speakers/<slug>/`) | `src/pages/speakers/[slug].astro` |
