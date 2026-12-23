@@ -1,10 +1,13 @@
-name: Sync speakers
+name: Sync speakers and schedule
 
 # Once a day, copies the confirmed speakers from the CFP app's public API into
-# src/data/speakers.json and public/images/speakers/ (scripts/sync-speakers.mjs), and opens a pull
-# request when anything changed. While that pull request is open, later runs update it, or close it
-# if the speakers match main again. Run it by hand from the Actions tab ("Run workflow") on
-# announcement days.
+# src/data/speakers.json and public/images/speakers/ (scripts/sync-speakers.mjs), and the schedule
+# into src/data/schedule.json (scripts/sync-schedule.mjs), and opens one pull request when anything
+# changed. While that pull request is open, later runs update it, or close it if everything matches
+# main again. Run it by hand from the Actions tab ("Run workflow") on announcement days.
+#
+# The two syncs fail separately: if one fails, the other's changes still go into the pull request,
+# and the run ends red so the failure is seen. A pull request is never closed while a sync is failing.
 #
 # The bot branch is rebuilt from main on every run, so don't push your own commits to it: edit the
 # data after merging, or close the pull request and let the next run open a fresh one.
@@ -46,25 +49,49 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - id: sync
+      # Each sync may fail on its own (continue-on-error); the last step fails the run if either did.
+      - id: speakers
+        continue-on-error: true
         run: |
-          npm run --silent sync-speakers | tee sync.log
-          echo "summary=$(tail -n 1 sync.log)" >> "$GITHUB_OUTPUT"
+          npm run --silent sync-speakers | tee sync-speakers.log
+          echo "summary=$(tail -n 1 sync-speakers.log)" >> "$GITHUB_OUTPUT"
+
+      - id: schedule
+        continue-on-error: true
+        run: |
+          npm run --silent sync-schedule | tee sync-schedule.log
+          echo "summary=$(tail -n 1 sync-schedule.log)" >> "$GITHUB_OUTPUT"
 
       - id: changes
         env:
           GH_TOKEN: ${{ github.token }}
+          SYNC_FAILED: ${{ steps.speakers.outcome != 'success' || steps.schedule.outcome != 'success' }}
+          SPEAKERS_OK: ${{ steps.speakers.outcome == 'success' }}
+          SCHEDULE_OK: ${{ steps.schedule.outcome == 'success' }}
         run: |
-          paths=(src/data/speakers.json public/images/speakers)
-          git add -A -- "${paths[@]}"
+          paths=(src/data/speakers.json public/images/speakers src/data/schedule.json)
           pr=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')
+          # A failed sync may have left half-written files. Put its paths back to what the open pull request
+          # holds (or to main when there is none), so a failure neither adds nor drops anything.
+          failed=()
+          [ "$SPEAKERS_OK" = "true" ] || failed+=(src/data/speakers.json public/images/speakers)
+          [ "$SCHEDULE_OK" = "true" ] || failed+=(src/data/schedule.json)
+          if [ "${#failed[@]}" -gt 0 ]; then
+            git restore --source=HEAD --staged --worktree -- "${failed[@]}"
+            git clean -fdq -- "${failed[@]}"
+            if [ -n "$pr" ] && git fetch --quiet origin "$BRANCH"; then
+              git restore --source="origin/$BRANCH" --worktree -- "${failed[@]}"
+            fi
+          fi
+          git add -A -- "${paths[@]}"
           echo "pr=$pr" >> "$GITHUB_OUTPUT"
           if git diff --cached --quiet; then
-            echo "Speakers match main."
+            echo "Speakers and schedule match main."
             echo "action=none" >> "$GITHUB_OUTPUT"
-            if [ -n "$pr" ]; then
+            # With a sync failing, the open pull request may hold what that sync last brought in.
+            if [ -n "$pr" ] && [ "$SYNC_FAILED" != "true" ]; then
               gh pr close "$pr" --delete-branch \
-                --comment "Closed by the Sync speakers workflow: the speakers in the CFP app match main again."
+                --comment "Closed by the Sync speakers and schedule workflow: the speakers and schedule in the CFP app match main again."
             fi
           elif [ -n "$pr" ] \
             && git fetch --quiet origin "$BRANCH" \
@@ -73,6 +100,17 @@ jobs:
             echo "action=none" >> "$GITHUB_OUTPUT"
           else
             echo "action=push" >> "$GITHUB_OUTPUT"
+            # Title and body say what changed.
+            speakers=$(git diff --cached --name-only -- src/data/speakers.json public/images/speakers | wc -l)
+            schedule=$(git diff --cached --name-only -- src/data/schedule.json | wc -l)
+            if [ "$speakers" -gt 0 ] && [ "$schedule" -gt 0 ]; then title="Update confirmed speakers and schedule"
+            elif [ "$schedule" -gt 0 ]; then title="Update the schedule"
+            else title="Update confirmed speakers"; fi
+            {
+              echo "title=$title"
+              echo "speakers=$speakers"
+              echo "schedule=$schedule"
+            } >> "$GITHUB_OUTPUT"
           fi
 
       - if: steps.changes.outputs.action == 'push'
@@ -83,30 +121,49 @@ jobs:
       - if: steps.changes.outputs.action == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
-          SUMMARY: ${{ steps.sync.outputs.summary }}
+          SPEAKERS_SUMMARY: ${{ steps.speakers.outputs.summary }}
+          SCHEDULE_SUMMARY: ${{ steps.schedule.outputs.summary }}
+          TITLE: ${{ steps.changes.outputs.title }}
+          SPEAKERS_CHANGED: ${{ steps.changes.outputs.speakers }}
+          SCHEDULE_CHANGED: ${{ steps.changes.outputs.schedule }}
           PR: ${{ steps.changes.outputs.pr }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --quiet -m "Update confirmed speakers" -m "$SUMMARY"
+          git commit --quiet -m "$TITLE" -m "$(printf '%s\n' "$SPEAKERS_SUMMARY" "$SCHEDULE_SUMMARY" | sed '/^$/d')"
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
             push --force origin "HEAD:refs/heads/$BRANCH"
 
-          cat > pr-body.md <<EOF
-          ## What changes for visitors
-
-          - The confirmed speakers now match the CFP app (sync result: $SUMMARY).
-          - Check the names, photos and bios before merging. The site was built by the sync job;
-            the Build check does not run on this bot's pull requests.
-
-          Opened by the daily Sync speakers workflow. Later runs update this pull request until it
-          is merged or closed.
-          EOF
+          {
+            echo "## What changes for visitors"
+            echo
+            if [ "$SPEAKERS_CHANGED" -gt 0 ]; then
+              echo "- The confirmed speakers now match the CFP app (sync result: $SPEAKERS_SUMMARY)."
+              echo "- Check the names, photos and bios before merging."
+            fi
+            if [ "$SCHEDULE_CHANGED" -gt 0 ]; then
+              echo "- The schedule data now matches the CFP app (sync result: $SCHEDULE_SUMMARY)."
+              echo "- Nothing shows on the site until the Schedule page is switched on."
+            fi
+            echo "- The site was built by the sync job; the Build check does not run on this bot's pull requests."
+            echo
+            echo "Opened by the daily Sync speakers and schedule workflow. Later runs update this pull request until it"
+            echo "is merged or closed."
+          } > pr-body.md
 
           if [ -n "$PR" ]; then
-            gh pr edit "$PR" --body-file pr-body.md
+            gh pr edit "$PR" --title "$TITLE" --body-file pr-body.md
           else
-            gh pr create --base main --head "$BRANCH" --title "Update confirmed speakers" --body-file pr-body.md
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file pr-body.md
           fi
+
+      # Last, so a failed sync still lets the other one's changes reach the pull request.
+      - if: always() && (steps.speakers.outcome == 'failure' || steps.schedule.outcome == 'failure')
+        env:
+          SPEAKERS: ${{ steps.speakers.outcome }}
+          SCHEDULE: ${{ steps.schedule.outcome }}
+        run: |
+          echo "::error::Sync failed (speakers: $SPEAKERS, schedule: $SCHEDULE). Its data was left as on main; see the step log."
+          exit 1
