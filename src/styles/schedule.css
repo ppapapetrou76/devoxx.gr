@@ -14,7 +14,7 @@
 .sch-find input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .sch-pick select { width: 300px; max-width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); color: var(--text); font: 16px var(--info); }
 .sch-found[hidden] { display: none; }
-.sch-found-count { margin: 0 0 14px; font: 15px var(--info); color: var(--soft); }
+.sch-found-count { margin: 0 0 14px; overflow-wrap: anywhere; font: 15px var(--info); color: var(--soft); }
 .sch-found-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .sch-found-row { position: relative; display: flex; flex-direction: column; padding: 13px 16px 14px; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); transition: border-color .15s; }
 .sch-found-row:hover { border-color: var(--gold); }

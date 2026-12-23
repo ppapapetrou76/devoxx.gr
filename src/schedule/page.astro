@@ -227,11 +227,16 @@ const dialogs = data.days.flatMap((day) =>
 
       // Search runs over the text already on the page: the talk cards and their sheets. One letter
       // at a time, so accents and Greek final sigma do not matter; the length never changes.
-      const fold = (s) => s.split('').map((c) => c.normalize('NFD')[0].toLowerCase()[0].replace('ς', 'σ')).join('');
-      const index = [...root.querySelectorAll('.sch-g-talk')].map((card) => {
+      const plain = { ł: 'l', ø: 'o', đ: 'd', ß: 's', ı: 'i', ς: 'σ' };
+      const fold = (s) => s.split('').map((c) => { const f = c.normalize('NFD')[0].toLowerCase()[0]; return plain[f] ?? f; }).join('');
+      const seen = new Set();
+      const index = [...root.querySelectorAll('.sch-g-talk')].filter((card) => {
+        const id = card.querySelector('[data-talk]').dataset.talk;
+        return !seen.has(id) && seen.add(id);
+      }).map((card) => {
         const link = card.querySelector('[data-talk]');
         const sheet = document.getElementById(`talk-${link.dataset.talk}`);
-        const who = sheet?.querySelector('.sch-who-list')?.textContent ?? '';
+        const who = [...(sheet?.querySelectorAll('.sch-who-list li') ?? [])].map((li) => li.textContent).join(' ');
         const paras = [...(sheet?.querySelectorAll('.sch-prose p, .sch-prose li') ?? [])].map((p) => p.textContent);
         return {
           card,
@@ -294,6 +299,7 @@ const dialogs = data.days.flatMap((day) =>
 
       box.addEventListener('input', search);
       box.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') box.blur();
         if (ev.key === 'Escape' && box.value) {
           ev.preventDefault();
           box.value = '';
