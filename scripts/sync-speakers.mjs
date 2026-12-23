@@ -18,8 +18,8 @@ import { readFile, writeFile, mkdir, readdir, rm, rename, access } from 'node:fs
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { api, getJson, warn, clean, bioParagraphs, nameOf } from './cfp-api.mjs';
 
-const api = process.env.CFP_API || 'https://dvgr27.cfp.dev/api/public';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataFile = join(root, 'src/data/speakers.json');
 const photoDir = join(root, 'public/images/speakers');
@@ -28,16 +28,6 @@ const allowDrop = process.argv.includes('--allow-drop');
 const refreshPhotos = process.argv.includes('--refresh-photos');
 const maxPhotoBytes = 5 * 1024 * 1024;
 const photoFormats = new Set(['jpeg', 'png', 'webp', 'gif']);
-// One line, no control characters: speaker text must not be read as a workflow command.
-const oneLine = (s) => s.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim();
-const warn = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${oneLine(msg)}` : `warning: ${oneLine(msg)}`);
-
-async function getJson(path) {
-  const res = await fetch(`${api}${path}`, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(30_000) });
-  if (!res.ok) throw new Error(`GET ${path}: HTTP ${res.status}`);
-  return res.status === 204 ? null : res.json();
-}
-
 // The speakers endpoint is paged; read pages until one comes back empty (the API answers a page
 // past the end with 204 No Content).
 async function getSpeakers() {
@@ -53,36 +43,9 @@ async function getSpeakers() {
   throw new Error('speakers: more than 100 pages, giving up');
 }
 
-const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
-  if (e[0] === '#') {
-    const code = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
-    return Number.isInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
-  }
-  return entities[e.toLowerCase()] ?? m;
-});
-
-// HTML bio -> plain-text paragraphs. Paragraph, line-break and list boundaries become breaks; other
-// tags and comments are dropped. A bare "<" that doesn't start a tag ("a < b") is kept as text.
-// Bios are capped first, so a huge or malformed one can't stall the regular expressions below.
-function bioParagraphs(html) {
-  if (typeof html !== 'string' || !html) return [];
-  return decode(
-    html.slice(0, 20_000)
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '')
-      .replace(/<\s*(br|\/p|\/div|\/li|\/h[1-6]|\/ul|\/ol)\b[^>]*>/gi, '\n')
-      .replace(/<\/?[a-z][^>]*>/gi, ''),
-  )
-    .split(/\n+/)
-    .map((p) => p.replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
-}
-
 const slugify = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const clean = (s) => (typeof s === 'string' && oneLine(s) ? oneLine(s) : undefined);
 // A handle, accepting a pasted profile URL ("https://www.linkedin.com/in/jane/" -> "jane").
 const handle = (s) => clean(s)
   ?.replace(/^https?:\/\/(www\.)?(linkedin\.com\/in|x\.com|twitter\.com|bsky\.app\/profile)\//i, '')
@@ -176,8 +139,6 @@ for (const t of talks) {
   }
 }
 
-const nameOf = (sp) => clean(sp.fullName)
-  ?? ([clean(sp.firstName), clean(sp.lastName)].filter(Boolean).join(' ') || `Speaker ${sp.id}`);
 const baseSlug = (sp) => slugify(nameOf(sp)) || `speaker-${sp.id}`;
 
 // Slugs (page anchors and photo names) stay put: a known speaker keeps theirs while it still fits

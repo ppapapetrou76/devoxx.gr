@@ -28,6 +28,7 @@ npm run webp -- --square 240 public/images/committee/jane-doe.jpg # committee ph
 | Homepage content: session types, tracks, photos, important dates, tickets, sponsors, venue | `src/data/home.json` |
 | Program committee (name, title, photo, bio) | `src/data/committee.json` |
 | Confirmed speakers (synced daily from the CFP app; change them there) | `src/data/speakers.json` |
+| Schedule (synced daily from the CFP app; not shown on the site yet) | `src/data/schedule.json` |
 | Homepage layout | `src/pages/index.astro` |
 | Team, Speakers, Sponsorships and Press Kit pages | `src/pages/team.astro`, `speakers.astro`, `sponsorships.astro`, `press-kit.astro` |
 | The page of each speaker (`/speakers/<slug>/`) | `src/pages/speakers/[slug].astro` |

@@ -1,0 +1,1507 @@
+{
+  "source": "https://dvgr27.cfp.dev/api/public",
+  "timezone": "Europe/Athens",
+  "rooms": [
+    {
+      "id": 14851,
+      "name": "Lobby area",
+      "weight": 1
+    },
+    {
+      "id": 14852,
+      "name": "Banquet",
+      "weight": 2
+    },
+    {
+      "id": 14853,
+      "name": "Skalkotas",
+      "weight": 3
+    },
+    {
+      "id": 14854,
+      "name": "MC 2",
+      "weight": 4
+    },
+    {
+      "id": 14855,
+      "name": "MC 3",
+      "weight": 5
+    }
+  ],
+  "days": [
+    {
+      "id": "thursday",
+      "date": "2027-04-15",
+      "slots": [
+        {
+          "id": 14951,
+          "start": "2027-04-15T08:15",
+          "end": "2027-04-15T09:45",
+          "room": 14851,
+          "sessionType": {
+            "name": "Registration & Breakfast",
+            "duration": 90,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14952,
+          "start": "2027-04-15T09:45",
+          "end": "2027-04-15T09:55",
+          "room": 14852,
+          "sessionType": {
+            "name": "Welcome",
+            "duration": 10,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14953,
+          "start": "2027-04-15T09:45",
+          "end": "2027-04-15T09:55",
+          "room": 14853,
+          "sessionType": {
+            "name": "Welcome",
+            "duration": 10,
+            "pause": false
+          },
+          "overflow": true,
+          "reserved": false
+        },
+        {
+          "id": 14954,
+          "start": "2027-04-15T09:55",
+          "end": "2027-04-15T10:45",
+          "room": 14852,
+          "sessionType": {
+            "name": "Keynote",
+            "duration": 50,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": true
+        },
+        {
+          "id": 14955,
+          "start": "2027-04-15T09:55",
+          "end": "2027-04-15T10:45",
+          "room": 14853,
+          "sessionType": {
+            "name": "Keynote",
+            "duration": 50,
+            "pause": false
+          },
+          "overflow": true,
+          "reserved": false
+        },
+        {
+          "id": 14956,
+          "start": "2027-04-15T10:45",
+          "end": "2027-04-15T10:55",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14957,
+          "start": "2027-04-15T10:55",
+          "end": "2027-04-15T11:35",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14958,
+          "start": "2027-04-15T10:55",
+          "end": "2027-04-15T11:35",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14959,
+          "start": "2027-04-15T10:55",
+          "end": "2027-04-15T11:35",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14960,
+          "start": "2027-04-15T10:55",
+          "end": "2027-04-15T11:35",
+          "room": 14855,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14961,
+          "start": "2027-04-15T11:35",
+          "end": "2027-04-15T12:05",
+          "room": 14851,
+          "sessionType": {
+            "name": "Coffee Break",
+            "duration": 30,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14962,
+          "start": "2027-04-15T12:05",
+          "end": "2027-04-15T12:45",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14963,
+          "start": "2027-04-15T12:05",
+          "end": "2027-04-15T12:45",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14964,
+          "start": "2027-04-15T12:05",
+          "end": "2027-04-15T12:45",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14965,
+          "start": "2027-04-15T12:05",
+          "end": "2027-04-15T12:45",
+          "room": 14855,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14966,
+          "start": "2027-04-15T12:45",
+          "end": "2027-04-15T12:55",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14967,
+          "start": "2027-04-15T12:55",
+          "end": "2027-04-15T13:35",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14968,
+          "start": "2027-04-15T12:55",
+          "end": "2027-04-15T13:35",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14969,
+          "start": "2027-04-15T12:55",
+          "end": "2027-04-15T13:35",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14970,
+          "start": "2027-04-15T12:55",
+          "end": "2027-04-15T13:35",
+          "room": 14855,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14971,
+          "start": "2027-04-15T13:35",
+          "end": "2027-04-15T14:45",
+          "room": 14851,
+          "sessionType": {
+            "name": "Lunch",
+            "duration": 70,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14972,
+          "start": "2027-04-15T14:45",
+          "end": "2027-04-15T15:25",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14973,
+          "start": "2027-04-15T14:45",
+          "end": "2027-04-15T15:25",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14974,
+          "start": "2027-04-15T14:45",
+          "end": "2027-04-15T15:00",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14975,
+          "start": "2027-04-15T14:45",
+          "end": "2027-04-15T15:00",
+          "room": 14855,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14976,
+          "start": "2027-04-15T15:10",
+          "end": "2027-04-15T15:25",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14977,
+          "start": "2027-04-15T15:10",
+          "end": "2027-04-15T15:25",
+          "room": 14855,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14978,
+          "start": "2027-04-15T15:25",
+          "end": "2027-04-15T15:35",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14979,
+          "start": "2027-04-15T15:35",
+          "end": "2027-04-15T16:15",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14980,
+          "start": "2027-04-15T15:35",
+          "end": "2027-04-15T16:15",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14981,
+          "start": "2027-04-15T15:35",
+          "end": "2027-04-15T15:50",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14982,
+          "start": "2027-04-15T15:35",
+          "end": "2027-04-15T15:50",
+          "room": 14855,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14983,
+          "start": "2027-04-15T16:00",
+          "end": "2027-04-15T16:15",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14984,
+          "start": "2027-04-15T16:00",
+          "end": "2027-04-15T16:15",
+          "room": 14855,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14985,
+          "start": "2027-04-15T16:15",
+          "end": "2027-04-15T16:45",
+          "room": 14851,
+          "sessionType": {
+            "name": "Coffee Break",
+            "duration": 30,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14986,
+          "start": "2027-04-15T16:45",
+          "end": "2027-04-15T17:25",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14987,
+          "start": "2027-04-15T16:45",
+          "end": "2027-04-15T17:25",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14988,
+          "start": "2027-04-15T16:45",
+          "end": "2027-04-15T17:25",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14989,
+          "start": "2027-04-15T16:45",
+          "end": "2027-04-15T17:25",
+          "room": 14855,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14990,
+          "start": "2027-04-15T17:25",
+          "end": "2027-04-15T17:35",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14991,
+          "start": "2027-04-15T17:35",
+          "end": "2027-04-15T18:25",
+          "room": 14852,
+          "sessionType": {
+            "name": "Keynote",
+            "duration": 50,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14992,
+          "start": "2027-04-15T17:35",
+          "end": "2027-04-15T18:25",
+          "room": 14853,
+          "sessionType": {
+            "name": "Keynote",
+            "duration": 50,
+            "pause": false
+          },
+          "overflow": true,
+          "reserved": false
+        }
+      ]
+    },
+    {
+      "id": "friday",
+      "date": "2027-04-16",
+      "slots": [
+        {
+          "id": 14993,
+          "start": "2027-04-16T08:45",
+          "end": "2027-04-16T09:45",
+          "room": 14851,
+          "sessionType": {
+            "name": "Registration & Breakfast",
+            "duration": 60,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14994,
+          "start": "2027-04-16T09:45",
+          "end": "2027-04-16T10:25",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14995,
+          "start": "2027-04-16T09:45",
+          "end": "2027-04-16T10:25",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14996,
+          "start": "2027-04-16T09:45",
+          "end": "2027-04-16T10:25",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14997,
+          "start": "2027-04-16T09:45",
+          "end": "2027-04-16T11:15",
+          "room": 14855,
+          "sessionType": {
+            "name": "Hands-on Lab",
+            "duration": 90,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": true
+        },
+        {
+          "id": 14998,
+          "start": "2027-04-16T10:25",
+          "end": "2027-04-16T10:35",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 14999,
+          "start": "2027-04-16T10:35",
+          "end": "2027-04-16T11:15",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15000,
+          "start": "2027-04-16T10:35",
+          "end": "2027-04-16T11:15",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15001,
+          "start": "2027-04-16T10:35",
+          "end": "2027-04-16T11:15",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15002,
+          "start": "2027-04-16T11:15",
+          "end": "2027-04-16T11:45",
+          "room": 14851,
+          "sessionType": {
+            "name": "Coffee Break",
+            "duration": 30,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15003,
+          "start": "2027-04-16T11:45",
+          "end": "2027-04-16T12:35",
+          "room": 14852,
+          "sessionType": {
+            "name": "Keynote",
+            "duration": 50,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": true
+        },
+        {
+          "id": 15004,
+          "start": "2027-04-16T11:45",
+          "end": "2027-04-16T12:35",
+          "room": 14853,
+          "sessionType": {
+            "name": "Keynote",
+            "duration": 50,
+            "pause": false
+          },
+          "overflow": true,
+          "reserved": false
+        },
+        {
+          "id": 15005,
+          "start": "2027-04-16T12:35",
+          "end": "2027-04-16T12:45",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15006,
+          "start": "2027-04-16T12:45",
+          "end": "2027-04-16T13:25",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15007,
+          "start": "2027-04-16T12:45",
+          "end": "2027-04-16T13:25",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15008,
+          "start": "2027-04-16T12:45",
+          "end": "2027-04-16T13:00",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15009,
+          "start": "2027-04-16T12:45",
+          "end": "2027-04-16T13:25",
+          "room": 14855,
+          "sessionType": {
+            "name": "Mentoring",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15010,
+          "start": "2027-04-16T13:10",
+          "end": "2027-04-16T13:25",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15011,
+          "start": "2027-04-16T13:25",
+          "end": "2027-04-16T14:25",
+          "room": 14851,
+          "sessionType": {
+            "name": "Lunch",
+            "duration": 60,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15012,
+          "start": "2027-04-16T13:55",
+          "end": "2027-04-16T14:25",
+          "room": 14854,
+          "sessionType": {
+            "name": "Fireside chat",
+            "duration": 30,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15013,
+          "start": "2027-04-16T14:25",
+          "end": "2027-04-16T15:05",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15014,
+          "start": "2027-04-16T14:25",
+          "end": "2027-04-16T15:05",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15015,
+          "start": "2027-04-16T14:25",
+          "end": "2027-04-16T14:40",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15016,
+          "start": "2027-04-16T14:25",
+          "end": "2027-04-16T15:55",
+          "room": 14855,
+          "sessionType": {
+            "name": "Hands-on Lab",
+            "duration": 90,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15017,
+          "start": "2027-04-16T14:50",
+          "end": "2027-04-16T15:05",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15018,
+          "start": "2027-04-16T15:05",
+          "end": "2027-04-16T15:15",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15019,
+          "start": "2027-04-16T15:15",
+          "end": "2027-04-16T15:55",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15020,
+          "start": "2027-04-16T15:15",
+          "end": "2027-04-16T15:55",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15021,
+          "start": "2027-04-16T15:15",
+          "end": "2027-04-16T15:30",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15022,
+          "start": "2027-04-16T15:40",
+          "end": "2027-04-16T15:55",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15023,
+          "start": "2027-04-16T15:55",
+          "end": "2027-04-16T16:25",
+          "room": 14851,
+          "sessionType": {
+            "name": "Coffee Break",
+            "duration": 30,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15024,
+          "start": "2027-04-16T16:25",
+          "end": "2027-04-16T17:05",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15025,
+          "start": "2027-04-16T16:25",
+          "end": "2027-04-16T17:05",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15026,
+          "start": "2027-04-16T16:25",
+          "end": "2027-04-16T16:40",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15027,
+          "start": "2027-04-16T16:50",
+          "end": "2027-04-16T17:05",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15028,
+          "start": "2027-04-16T17:05",
+          "end": "2027-04-16T17:15",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15029,
+          "start": "2027-04-16T17:15",
+          "end": "2027-04-16T17:55",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15030,
+          "start": "2027-04-16T17:15",
+          "end": "2027-04-16T17:55",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15031,
+          "start": "2027-04-16T17:15",
+          "end": "2027-04-16T17:55",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15032,
+          "start": "2027-04-16T17:15",
+          "end": "2027-04-16T17:55",
+          "room": 14855,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15033,
+          "start": "2027-04-16T18:05",
+          "end": "2027-04-16T18:20",
+          "room": 14852,
+          "sessionType": {
+            "name": "Awards Winners announcement",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15034,
+          "start": "2027-04-16T18:30",
+          "end": "2027-04-16T20:30",
+          "room": 14852,
+          "sessionType": {
+            "name": "Afterparty",
+            "duration": 120,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        }
+      ]
+    },
+    {
+      "id": "saturday",
+      "date": "2027-04-17",
+      "slots": [
+        {
+          "id": 15035,
+          "start": "2027-04-17T08:45",
+          "end": "2027-04-17T09:45",
+          "room": 14851,
+          "sessionType": {
+            "name": "Breakfast & Exhibition opens",
+            "duration": 60,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15036,
+          "start": "2027-04-17T09:45",
+          "end": "2027-04-17T10:25",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15037,
+          "start": "2027-04-17T09:45",
+          "end": "2027-04-17T10:25",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15038,
+          "start": "2027-04-17T09:45",
+          "end": "2027-04-17T10:25",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15039,
+          "start": "2027-04-17T09:45",
+          "end": "2027-04-17T11:15",
+          "room": 14855,
+          "sessionType": {
+            "name": "Hands-on Lab",
+            "duration": 90,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15040,
+          "start": "2027-04-17T10:25",
+          "end": "2027-04-17T10:35",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15041,
+          "start": "2027-04-17T10:35",
+          "end": "2027-04-17T11:15",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15042,
+          "start": "2027-04-17T10:35",
+          "end": "2027-04-17T11:15",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15043,
+          "start": "2027-04-17T10:35",
+          "end": "2027-04-17T10:50",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15044,
+          "start": "2027-04-17T11:00",
+          "end": "2027-04-17T11:15",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15045,
+          "start": "2027-04-17T11:15",
+          "end": "2027-04-17T11:25",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15046,
+          "start": "2027-04-17T11:25",
+          "end": "2027-04-17T12:05",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15047,
+          "start": "2027-04-17T11:25",
+          "end": "2027-04-17T12:05",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15048,
+          "start": "2027-04-17T11:25",
+          "end": "2027-04-17T12:05",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15049,
+          "start": "2027-04-17T11:25",
+          "end": "2027-04-17T12:05",
+          "room": 14855,
+          "sessionType": {
+            "name": "Mentoring",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15050,
+          "start": "2027-04-17T12:05",
+          "end": "2027-04-17T13:05",
+          "room": 14851,
+          "sessionType": {
+            "name": "Lunch",
+            "duration": 60,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15051,
+          "start": "2027-04-17T13:05",
+          "end": "2027-04-17T13:45",
+          "room": 14852,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15052,
+          "start": "2027-04-17T13:05",
+          "end": "2027-04-17T13:45",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": true
+        },
+        {
+          "id": 15053,
+          "start": "2027-04-17T13:05",
+          "end": "2027-04-17T13:45",
+          "room": 14854,
+          "sessionType": {
+            "name": "Mentoring",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15054,
+          "start": "2027-04-17T13:05",
+          "end": "2027-04-17T14:35",
+          "room": 14855,
+          "sessionType": {
+            "name": "Hands-on Lab",
+            "duration": 90,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15055,
+          "start": "2027-04-17T13:45",
+          "end": "2027-04-17T13:55",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15056,
+          "start": "2027-04-17T13:55",
+          "end": "2027-04-17T14:10",
+          "room": 14852,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15057,
+          "start": "2027-04-17T13:55",
+          "end": "2027-04-17T14:10",
+          "room": 14853,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15058,
+          "start": "2027-04-17T13:55",
+          "end": "2027-04-17T14:10",
+          "room": 14854,
+          "sessionType": {
+            "name": "Quickie",
+            "duration": 15,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15059,
+          "start": "2027-04-17T14:10",
+          "end": "2027-04-17T14:20",
+          "room": 14851,
+          "sessionType": {
+            "name": "Break",
+            "duration": 10,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15060,
+          "start": "2027-04-17T14:20",
+          "end": "2027-04-17T15:00",
+          "room": 14853,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15061,
+          "start": "2027-04-17T14:20",
+          "end": "2027-04-17T15:00",
+          "room": 14854,
+          "sessionType": {
+            "name": "Conference",
+            "duration": 40,
+            "pause": false
+          },
+          "overflow": false,
+          "reserved": false
+        },
+        {
+          "id": 15062,
+          "start": "2027-04-17T15:00",
+          "end": "2027-04-17T21:00",
+          "room": 14851,
+          "sessionType": {
+            "name": "Safe travels home",
+            "duration": 360,
+            "pause": true
+          },
+          "overflow": false,
+          "reserved": false
+        }
+      ]
+    }
+  ]
+}
