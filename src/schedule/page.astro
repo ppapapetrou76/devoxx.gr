@@ -59,15 +59,27 @@ const dialogs = data.days.flatMap((day) =>
           {data.days.map((d) => <a href={`#${d.id}`}><b>{d.name}</b> <span>{d.short}</span></a>)}
         </nav>
         {data.hasTalks && (
-          <div class="sch-pick" hidden>
-            <label for="sch-track">Highlight a track</label>
-            <select id="sch-track">
-              <option value="">All tracks</option>
-              {data.tracks.map((t) => <option>{t}</option>)}
-            </select>
+          <div class="sch-tools" hidden>
+            <div class="sch-find" role="search">
+              <label for="sch-q">Search talks</label>
+              <input id="sch-q" type="search" placeholder="Title, speaker or topic" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+            </div>
+            <div class="sch-pick">
+              <label for="sch-track">Highlight a track</label>
+              <select id="sch-track">
+                <option value="">All tracks</option>
+                {data.tracks.map((t) => <option>{t}</option>)}
+              </select>
+            </div>
           </div>
         )}
       </div>
+      {data.hasTalks && (
+        <div class="sch-found" hidden>
+          <p class="sch-found-count" role="status"></p>
+          <ol class="sch-found-list"></ol>
+        </div>
+      )}
 
       {data.days.map((day) => (
         <section class="sch-day" id={day.id} data-date={day.date} aria-labelledby={`${day.id}-title`}>
@@ -88,7 +100,7 @@ const dialogs = data.days.flatMap((day) =>
                     <p class="sch-g-when"><time datetime={i.startIso}>{i.start}</time>–<time datetime={i.endIso}>{i.end}</time>{i.place && <span class="sch-g-room">{i.place}</span>}</p>
                   </li>
                 ) : i.kind === 'talk' ? (
-                  <li class:list={['sch-g-talk', i.type === 'Keynote' && 'is-key']} style={place(i)} data-track={i.talk.track} data-start={i.startIso} data-end={i.endIso}>
+                  <li class:list={['sch-g-talk', i.type === 'Keynote' && 'is-key']} style={place(i)} data-track={i.talk.track} data-where={`${day.label}, ${i.start}–${i.end}, ${placeText(day, i)}`} data-start={i.startIso} data-end={i.endIso}>
                     <p class="sch-g-when"><time datetime={i.startIso}>{i.start}</time>–<time datetime={i.endIso}>{i.end}</time><span class="sch-g-room">{placeText(day, i)}</span></p>
                     <a class="sch-g-title" href={`#talk-${i.talk.id}`} data-talk={i.talk.id}>{title(i.talk)}</a>
                     <p class="sch-g-who">{names(i.talk)}</p>
@@ -206,13 +218,109 @@ const dialogs = data.days.flatMap((day) =>
     addEventListener('hashchange', sync);
     sync();
 
-    const pick = root.querySelector('.sch-pick');
-    if (pick) {
-      pick.hidden = false;
-      pick.querySelector('select').addEventListener('change', (ev) => {
+    const tools = root.querySelector('.sch-tools');
+    const select = root.querySelector('#sch-track');
+    const box = root.querySelector('#sch-q');
+    const found = root.querySelector('.sch-found');
+    if (tools && select && box && found) {
+      tools.hidden = false;
+
+      // Search runs over the text already on the page: the talk cards and their sheets. One letter
+      // at a time, so accents and Greek final sigma do not matter; the length never changes.
+      const plain = { ł: 'l', ø: 'o', đ: 'd', ß: 's', ı: 'i', ς: 'σ' };
+      const fold = (s) => s.split('').map((c) => { const f = c.normalize('NFD')[0].toLowerCase()[0]; return plain[f] ?? f; }).join('');
+      const seen = new Set();
+      const index = [...root.querySelectorAll('.sch-g-talk')].filter((card) => {
+        const id = card.querySelector('[data-talk]').dataset.talk;
+        return !seen.has(id) && seen.add(id);
+      }).map((card) => {
+        const link = card.querySelector('[data-talk]');
+        const sheet = document.getElementById(`talk-${link.dataset.talk}`);
+        const who = [...(sheet?.querySelectorAll('.sch-who-list li') ?? [])].map((li) => li.textContent).join(' ');
+        const paras = [...(sheet?.querySelectorAll('.sch-prose p, .sch-prose li') ?? [])].map((p) => p.textContent);
+        return {
+          card,
+          link,
+          track: card.dataset.track,
+          head: fold(`${link.textContent} ${who} ${card.dataset.track}`),
+          paras: paras.map((text) => ({ text, folded: fold(text) })),
+        };
+      });
+
+      const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
+      const snippet = (t, term) => {
+        const p = t.paras.find((x) => x.folded.includes(term));
+        if (!p) return null;
+        const at = p.folded.indexOf(term);
+        const from = Math.max(0, at - 55);
+        const to = Math.min(p.text.length, at + term.length + 75);
+        const out = el('p', 'sch-found-snip');
+        out.append(
+          (from > 0 ? '…' : '') + p.text.slice(from, at),
+          el('mark', '', p.text.slice(at, at + term.length)),
+          p.text.slice(at + term.length, to) + (to < p.text.length ? '…' : ''),
+        );
+        return out;
+      };
+
+      const search = () => {
+        const typed = box.value.trim();
+        const terms = fold(typed).split(/\s+/).filter(Boolean);
+        const track = select.value;
+        root.classList.toggle('sch-searching', terms.length > 0);
+        found.hidden = terms.length === 0;
+        if (!terms.length) return;
+        const list = found.querySelector('.sch-found-list');
+        list.replaceChildren();
+        let n = 0;
+        for (const t of index) {
+          if (track && t.track !== track) continue;
+          if (!terms.every((w) => t.head.includes(w) || t.paras.some((p) => p.folded.includes(w)))) continue;
+          n += 1;
+          const row = el('li', 'sch-found-row');
+          const link = el('a', 'sch-found-title', t.link.textContent);
+          link.href = `#talk-${t.link.dataset.talk}`;
+          link.dataset.talk = t.link.dataset.talk;
+          const foot = el('p', 'sch-g-foot');
+          const tag = el('span', 'sch-tag', t.track);
+          tag.style.cssText = t.card.querySelector('.sch-tag:not(.is-type)')?.getAttribute('style') ?? '';
+          foot.append(tag);
+          row.append(link, el('p', 'sch-g-who', t.card.querySelector('.sch-g-who').textContent), el('p', 'sch-found-where', t.card.dataset.where));
+          const bodyOnly = terms.find((w) => !t.head.includes(w));
+          const snip = bodyOnly && snippet(t, bodyOnly);
+          if (snip) row.append(snip);
+          row.append(foot);
+          list.append(row);
+        }
+        found.querySelector('.sch-found-count').textContent = n
+          ? `${n} ${n === 1 ? 'talk matches' : 'talks match'} “${typed}”${track ? ` in ${track}` : ''}.`
+          : `No talks match “${typed}”${track ? ` in ${track}` : ''}.`;
+      };
+
+      box.addEventListener('input', search);
+      box.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') box.blur();
+        if (ev.key === 'Escape' && box.value) {
+          ev.preventDefault();
+          box.value = '';
+          search();
+        }
+      });
+      // Opening a day leaves the search, so the day's program is what shows.
+      links.forEach((a) =>
+        a.addEventListener('click', () => {
+          if (box.value) {
+            box.value = '';
+            search();
+          }
+        }),
+      );
+
+      select.addEventListener('change', (ev) => {
         const track = ev.target.value;
-        root.querySelectorAll('.sch-g-talk').forEach((el) => el.classList.toggle('is-off', Boolean(track) && el.dataset.track !== track));
+        root.querySelectorAll('.sch-g-talk').forEach((card) => card.classList.toggle('is-off', Boolean(track) && card.dataset.track !== track));
         root.classList.toggle('is-filtered', Boolean(track));
+        search();
       });
     }
 
