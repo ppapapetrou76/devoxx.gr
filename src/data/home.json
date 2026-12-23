@@ -14,7 +14,7 @@
     {
       "days": "Days 1 & 2",
       "name": "Keynotes",
-      "text": "Inspiring and thought-provoking keynotes on Thursday morning and Friday evening."
+      "text": "Inspiring and thought-provoking keynotes on Thursday and Friday."
     },
     {
       "days": "Days 1–3",
@@ -22,24 +22,19 @@
       "text": "40 minutes sessions on a range of different technologies, practices and methodologies."
     },
     {
-      "days": "Days 1–3",
+      "days": "Days 2–3",
       "name": "Hands-on Labs",
-      "text": "2 hours hands-on sessions where you delve into a specific technology or methodology under expert guidance."
+      "text": "90 minutes hands-on sessions where you delve into a specific technology or methodology under expert guidance."
     },
     {
       "days": "Days 1–3",
-      "name": "Deep Dive",
-      "text": "3 hours sessions where attendees can rapidly immerse themselves in a subject matter with an in-depth examination of a topic or technology."
-    },
-    {
-      "days": "Days 1–3",
-      "name": "Byte Size",
+      "name": "Quickie",
       "text": "15 minutes sessions designed for speakers to give a quickfire view of a particular subject."
     },
     {
       "days": "Days 2–3",
       "name": "Mentoring Sessions",
-      "text": "15-20-minute round table sessions focused on soft skills, personal branding, career development, public speaking and many more."
+      "text": "40 minutes round table sessions focused on soft skills, personal branding, career development, public speaking and many more."
     }
   ],
   "tracks": [
@@ -150,7 +145,7 @@
       },
       {
         "title": "Skills for Monday morning",
-        "text": "Labs and deep dives focus on techniques you can apply the week after."
+        "text": "Labs and talks focus on techniques you can apply the week after."
       },
       {
         "title": "An honest map of what is next",

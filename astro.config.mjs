@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import siteData from './src/data/site.json' with { type: 'json' };
 
 // SITE and BASE are set by the GitHub Pages workflow. With the custom domain
 // (devoxx.gr) BASE is "/"; on the temporary github.io preview it is "/devoxx.gr".
@@ -38,10 +39,29 @@ const moved = {
   '/workshop-1/': '/',
 };
 
+// The Schedule page is hidden until site.event.schedulePublished is true: no route, no sitemap entry, and
+// /schedule/ keeps redirecting. SCHEDULE_PREVIEW=1 (npm run dev:schedule) builds it anyway for a local look;
+// then it is marked noindex and kept out of the sitemap.
+const schedulePublished = siteData.event.schedulePublished === true;
+const scheduleShown = schedulePublished || process.env.SCHEDULE_PREVIEW === '1';
+if (scheduleShown) delete moved['/schedule/'];
+
+const schedulePage = () => ({
+  name: 'schedule-page',
+  hooks: {
+    'astro:config:setup': ({ injectRoute }) => {
+      if (scheduleShown) injectRoute({ pattern: '/schedule', entrypoint: './src/schedule/page.astro' });
+    },
+  },
+});
+
 export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
   redirects: Object.fromEntries(Object.entries(moved).map(([from, to]) => [from, prefix + to])),
-  integrations: [sitemap()],
+  integrations: [
+    schedulePage(),
+    sitemap({ filter: (page) => schedulePublished || new URL(page).pathname !== `${prefix}/schedule/` }),
+  ],
 });

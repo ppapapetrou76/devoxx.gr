@@ -1,0 +1,234 @@
+---
+// The Schedule page. It is not under src/pages: astro.config.mjs adds the route only while the page is
+// published (site.event.schedulePublished) or previewed (SCHEDULE_PREVIEW=1). See CLAUDE.md, "Schedule page".
+import Base from '../layouts/Base.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import site from '../data/site.json';
+import schedule from '../data/schedule.json';
+import speakersData from '../data/speakers.json';
+import { url, speakerPath, talkAnnounced } from '../lib.js';
+import { buildSchedule, proseBlocks, trackHue } from './model.js';
+import '../styles/schedule.css';
+
+const e = site.event;
+const published = e.schedulePublished === true;
+const data = buildSchedule(schedule, speakersData);
+
+const STATUS = {
+  none: 'The program is not published yet. Talks appear here as they are confirmed, and times and rooms can still change.',
+  some: 'More talks are added as they are confirmed. Times and rooms can still change.',
+  all: '',
+}[data.state];
+
+const list = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+const title = (t) => (talkAnnounced(t.title) ? t.title : 'Talk title to be announced');
+const names = (t) => t.speakers.map((s) => s.name).join(', ');
+const roomsOf = (day, p) => list.format(day.columns.slice(p.from - 2, p.to - 2).map((r) => r.name));
+const placeText = (day, i) => {
+  if (i.kind === 'pause') return i.place;
+  if (i.kind === 'relay') return `${i.place.room}, live relay${i.place.source ? ` of ${i.place.source}` : ''}`;
+  if (i.place.merged) return roomsOf(day, i.place);
+  return i.place.relay?.length ? `${i.place.room}, with a live relay in ${list.format(i.place.relay)}` : i.place.room;
+};
+const openText = (i) =>
+  i.kind === 'relay' ? `${i.type}, live relay` : i.count > 1 ? `${i.count} sessions to be announced` : i.set ? i.type : `${i.type}, to be announced`;
+const overlaps = (a, b) => a.startIso < b.endIso && b.startIso < a.endIso;
+const line = (t) => `t${t.replace(':', '')}`;
+const place = (i) => `grid-column:${i.kind === 'pause' ? '2 / -1' : `${i.place.from} / ${i.place.to}`};grid-row:${line(i.start)} / ${line(i.end)}`;
+const rows = (day) => `[head] auto ${day.times.map((t, n) => `[${line(t)}]${n < day.times.length - 1 ? ' auto' : ''}`).join(' ')}`;
+const food = { 'Coffee Break': 'cup', 'Registration & Breakfast': 'cup', 'Breakfast & Exhibition opens': 'cup', Lunch: 'cutlery', Afterparty: 'glass' };
+const dialogs = data.days.flatMap((day) =>
+  day.items.filter((i) => i.kind === 'talk').map((i) => ({
+    day, i,
+    same: day.items.filter((o) => o !== i && o.kind === 'talk' && overlaps(o, i)),
+  })),
+);
+---
+<Base
+  title="Schedule"
+  current="Schedule"
+  noindex={!published}
+  description={`The ${site.name} program: sessions by day and room, with times in Athens.`}
+>
+  <section class="section">
+    <div class="container sch" data-zone={data.timezone}>
+      <SectionTitle caption={`${e.dates} · ${e.venueShort}`} title="Schedule" level="h1" />
+      {STATUS && <p class="sch-status">{STATUS}</p>}
+      <div class="sch-bar">
+        <nav class="sch-days" aria-label="Days">
+          {data.days.map((d) => <a href={`#${d.id}`}><b>{d.name}</b> <span>{d.short}</span></a>)}
+        </nav>
+        {data.hasTalks && (
+          <div class="sch-pick" hidden>
+            <label for="sch-track">Highlight a track</label>
+            <select id="sch-track">
+              <option value="">All tracks</option>
+              {data.tracks.map((t) => <option>{t}</option>)}
+            </select>
+          </div>
+        )}
+      </div>
+
+      {data.days.map((day) => (
+        <section class="sch-day" id={day.id} data-date={day.date} aria-labelledby={`${day.id}-title`}>
+          <h2 class="sch-day-title" id={`${day.id}-title`}>{day.label}</h2>
+          <ol class="sch-grid" style={`--rows:${rows(day)};--cols:${day.columns.length}`}>
+            <li class="sch-g-corner" aria-hidden="true"></li>
+            {day.columns.map((r, n) => <li class="sch-g-head" aria-hidden="true" style={`grid-column:${n + 2}`}>{r.name}</li>)}
+            {day.items.map((i, n) => (
+              <Fragment>
+                {(n === 0 || day.items[n - 1].start !== i.start) && <li class="sch-g-time" aria-hidden="true" style={`grid-row:${line(i.start)}`}>{i.start}</li>}
+                {i.kind === 'pause' ? (
+                  <li class:list={['sch-g-pause', food[i.type] && 'is-food']} style={place(i)} data-start={i.startIso} data-end={i.endIso}>
+                    {food[i.type] === 'cup' && <svg class="sch-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-1 1.2 1 2.3 0 3.5M13 3.5c-1 1.2 1 2.3 0 3.5"/></svg>}
+                    {food[i.type] === 'cutlery' && <svg class="sch-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v4.5a3 3 0 0 0 6 0V3"/><path d="M17 21v-7M17 14c-2 0-3-1.5-3-5 0-3.5 1.5-6 3-6z"/></svg>}
+                    {food[i.type] === 'glass' && <svg class="sch-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-.7 6a4.33 4.33 0 0 1-8.6 0zM12 13v7M8.5 20.5h7M7.4 7h9.2"/></svg>}
+                    <span class="sch-g-name">{i.type}</span>
+                    {food[i.type] && <span class="sch-g-until" aria-hidden="true">until {i.end}</span>}
+                    <p class="sch-g-when"><time datetime={i.startIso}>{i.start}</time>–<time datetime={i.endIso}>{i.end}</time>{i.place && <span class="sch-g-room">{i.place}</span>}</p>
+                  </li>
+                ) : i.kind === 'talk' ? (
+                  <li class:list={['sch-g-talk', i.type === 'Keynote' && 'is-key']} style={place(i)} data-track={i.talk.track} data-start={i.startIso} data-end={i.endIso}>
+                    <p class="sch-g-when"><time datetime={i.startIso}>{i.start}</time>–<time datetime={i.endIso}>{i.end}</time><span class="sch-g-room">{placeText(day, i)}</span></p>
+                    <a class="sch-g-title" href={`#talk-${i.talk.id}`} data-talk={i.talk.id}>{title(i.talk)}</a>
+                    <p class="sch-g-who">{names(i.talk)}</p>
+                    <p class="sch-g-foot">
+                      {i.type !== 'Conference' && <span class="sch-tag is-type">{i.type}, until {i.end}</span>}
+                      <span class="sch-tag" style={`--h:${trackHue(i.talk.track)}`}>{i.talk.track}</span>
+                    </p>
+                  </li>
+                ) : (
+                  <li class:list={['sch-g-tba', i.set && 'is-set']} style={place(i)} data-start={i.startIso} data-end={i.endIso}>
+                    <p class="sch-g-when"><time datetime={i.startIso}>{i.start}</time>–<time datetime={i.endIso}>{i.end}</time><span class="sch-g-room">{placeText(day, i)}</span></p>
+                    <p>{openText(i)}</p>
+                  </li>
+                )}
+              </Fragment>
+            ))}
+            {day.end && <li class="sch-g-end">{day.end.start} {day.end.type}</li>}
+          </ol>
+        </section>
+      ))}
+      <p class="sch-zone">Times are local to Athens.</p>
+    </div>
+  </section>
+
+  {dialogs.map(({ day, i, same }) => (
+    <dialog class="sch-sheet" id={`talk-${i.talk.id}`} data-day={day.id} aria-labelledby={`talk-${i.talk.id}-title`} closedby="any">
+      <div class="sch-sheet-in">
+        <a class="sch-sheet-close" href={`#${day.id}`} aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></a>
+        <p class="sch-sheet-when">{day.label}, <time datetime={i.startIso}>{i.start}</time>–<time datetime={i.endIso}>{i.end}</time><br />{placeText(day, i)}</p>
+        <h2 id={`talk-${i.talk.id}-title`} tabindex="-1">{title(i.talk)}</h2>
+        <ul class="sch-who-list">
+          {i.talk.speakers.map((s) => (
+            <li>{s.slug ? <a href={url(speakerPath(s))}>{s.name}</a> : s.name}{s.company && <> <span>{s.company}</span></>}</li>
+          ))}
+        </ul>
+        <p class="sch-facts">
+          <span class="sch-tag is-type">{i.type}</span>
+          <span class="sch-tag" style={`--h:${trackHue(i.talk.track)}`}>{i.talk.track}</span>
+          {i.talk.level && <span class="sch-tag is-type">{i.talk.level}</span>}
+        </p>
+        <div class="sch-prose">
+          {proseBlocks(i.talk.description).map((b) => (b.list ? <ul>{b.list.map((x) => <li>{x}</li>)}</ul> : <p>{b.text}</p>))}
+        </div>
+        {same.length > 0 && (
+          <>
+            <h3>At the same time</h3>
+            <ul class="sch-same">
+              {same.map((o) => (
+                <li><a href={`#talk-${o.talk.id}`} data-talk={o.talk.id}>{title(o.talk)}</a><span>{o.start}–{o.end}, {placeText(day, o)}</span></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </dialog>
+  ))}
+</Base>
+
+<script>
+  const root = document.querySelector('.sch');
+  if (root) {
+    root.classList.add('sch-js');
+    document.documentElement.classList.add('sch-script');
+    const days = [...root.querySelectorAll('.sch-day')];
+    const links = [...root.querySelectorAll('.sch-days a')];
+    const zone = root.dataset.zone;
+    const localNow = () => new Date().toLocaleString('sv-SE', { timeZone: zone }).slice(0, 16).replace(' ', 'T');
+
+    const showDay = (id) => {
+      days.forEach((d) => { d.hidden = d.id !== id; });
+      links.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    const talkDialog = (hash) => (hash.startsWith('#talk-') ? document.getElementById(hash.slice(1)) : null);
+    const dayFromHash = () => {
+      const id = location.hash.slice(1);
+      if (days.some((d) => d.id === id)) return id;
+      const today = localNow().slice(0, 10);
+      return (days.find((d) => d.dataset.date === today) ?? days[0]).id;
+    };
+
+    const openTalk = (dlg) => {
+      document.querySelectorAll('dialog[open]').forEach((o) => o !== dlg && o.close());
+      showDay(dlg.dataset.day);
+      if (location.hash !== `#${dlg.id}`) history.replaceState(null, '', `#${dlg.id}`);
+      if (!dlg.open) dlg.showModal();
+      dlg.scrollTop = 0;
+      dlg.querySelector('h2').focus({ preventScroll: true });
+    };
+
+    document.addEventListener('click', (ev) => {
+      const link = ev.target.closest('[data-talk]');
+      if (link) {
+        ev.preventDefault();
+        const dlg = document.getElementById(`talk-${link.dataset.talk}`);
+        if (dlg) openTalk(dlg);
+        return;
+      }
+      const dlg = ev.target.closest('dialog.sch-sheet');
+      if (dlg && (ev.target === dlg || ev.target.closest('.sch-sheet-close'))) {
+        ev.preventDefault();
+        dlg.close();
+      }
+    });
+    document.querySelectorAll('dialog.sch-sheet').forEach((dlg) =>
+      dlg.addEventListener('close', () => {
+        if (location.hash === `#${dlg.id}`) history.replaceState(null, '', `#${dlg.dataset.day}`);
+      }),
+    );
+
+    const sync = () => {
+      const dlg = talkDialog(location.hash);
+      if (dlg) openTalk(dlg);
+      else showDay(dayFromHash());
+    };
+    addEventListener('hashchange', sync);
+    sync();
+
+    const pick = root.querySelector('.sch-pick');
+    if (pick) {
+      pick.hidden = false;
+      pick.querySelector('select').addEventListener('change', (ev) => {
+        const track = ev.target.value;
+        root.querySelectorAll('.sch-g-talk').forEach((el) => el.classList.toggle('is-off', Boolean(track) && el.dataset.track !== track));
+        root.classList.toggle('is-filtered', Boolean(track));
+      });
+    }
+
+    const markNow = () => {
+      const now = localNow();
+      root.querySelectorAll('.sch-now').forEach((el) => el.remove());
+      root.querySelectorAll('.sch-g-talk, .sch-g-tba, .sch-g-pause').forEach((el) => {
+        const live = el.dataset.start <= now && now < el.dataset.end;
+        el.classList.toggle('is-now', live);
+        if (live) {
+          const tag = Object.assign(document.createElement('span'), { className: 'sch-now', textContent: 'On now' });
+          (el.querySelector('.sch-g-foot') ?? el).prepend(tag);
+        }
+      });
+    };
+    markNow();
+    setInterval(markNow, 60000);
+  }
+</script>

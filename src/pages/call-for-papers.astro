@@ -25,10 +25,10 @@ const open = new Date(e.cfpCloses) > new Date();
           {e.cfpExtended ? (
             <>
               <span class="tag">Extended</span>
-              <p><strong>The Call for Papers is extended until {e.cfpClosesLabel}.</strong> You have a few more days to submit a talk, a hands-on lab or a deep dive on any of the nine tracks below.</p>
+              <p><strong>The Call for Papers is extended until {e.cfpClosesLabel}.</strong> You have a few more days to submit a talk, a quickie or a hands-on lab on any of the nine tracks below.</p>
             </>
           ) : (
-            <p><strong>The Call for Papers is open until {e.cfpClosesLabel}.</strong> Submit a talk, a hands-on lab or a deep dive on any of the nine tracks below.</p>
+            <p><strong>The Call for Papers is open until {e.cfpClosesLabel}.</strong> Submit a talk, a quickie or a hands-on lab on any of the nine tracks below.</p>
           )}
           <a class="btn btn-gold" href={e.cfp} target="_blank" rel="noopener">Submit a talk</a>
         </div>
@@ -74,7 +74,7 @@ const open = new Date(e.cfpCloses) > new Date();
       <div class="prose">
         <ul>
           <li>A 3-day pass to {site.name} when one or more of your sessions is accepted.</li>
-          <li>Conference talks and Deep Dives are recorded, so your session reaches people who could not be in the room.</li>
+          <li>Conference talks are recorded, so your session reaches people who could not be in the room.</li>
           <li>Three days with {site.stats.find((s) => s[1] === 'Attendees')?.[0] ?? 'over a thousand'} developers at the {e.venue}.</li>
         </ul>
       </div>

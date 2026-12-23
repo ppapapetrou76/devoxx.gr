@@ -11,6 +11,15 @@
       "port": 4321
     },
     {
+      "name": "schedule",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:schedule"
+      ],
+      "port": 4321
+    },
+    {
       "name": "mockups",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
