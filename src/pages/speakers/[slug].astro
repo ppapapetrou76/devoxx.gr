@@ -4,6 +4,8 @@
 import Base from '../../layouts/Base.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import data from '../../data/speakers.json';
+import schedule from '../../data/schedule.json';
+import { talkSlots } from '../../schedule/model.js';
 import site from '../../data/site.json';
 import { url, speakerPath, speakerInitials as initials, speakerNetworks as networks, talkAnnounced as announced, jsonLdText } from '../../lib.js';
 
@@ -17,6 +19,9 @@ export function getStaticPaths() {
 }
 
 const { speaker: s, previous, next } = Astro.props;
+// When and where each talk is, from the schedule, matched by talk id. Only while the Schedule page exists.
+const scheduleShown = site.event.schedulePublished === true || process.env.SCHEDULE_PREVIEW === '1';
+const slots = scheduleShown ? talkSlots(schedule) : new Map();
 const { speakers } = data;
 const track = s.talks.find((t) => t.track)?.track;
 const sameTrack = track
@@ -72,6 +77,9 @@ const jsonLd = {
                     {announced(t.title) ? <strong>{t.title}</strong> : <span class="is-tba">Talk title to be announced</span>}
                     {t.track && <span class="speaker-track">{t.track}</span>}
                     {t.sessionType && <span class="speaker-track">{t.sessionType}</span>}
+                    {slots.has(t.id) && (
+                      <a class="profile-when" href={url(`/schedule/#talk-${t.id}`)}>{`${slots.get(t.id).day}, ${slots.get(t.id).start}–${slots.get(t.id).end}, ${slots.get(t.id).room}`}</a>
+                    )}
                   </li>
                 ))}
               </ul>
