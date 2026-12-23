@@ -151,6 +151,7 @@ const dialogs = data.days.flatMap((day) =>
   const root = document.querySelector('.sch');
   if (root) {
     root.classList.add('sch-js');
+    document.documentElement.classList.add('sch-script');
     const days = [...root.querySelectorAll('.sch-day')];
     const links = [...root.querySelectorAll('.sch-days a')];
     const zone = root.dataset.zone;

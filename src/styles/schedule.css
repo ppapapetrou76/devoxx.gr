@@ -73,8 +73,8 @@
 .sch-day[hidden] { display: none; }
 .sch-day:target { scroll-margin-top: calc(var(--header-h) + 12px); }
 
-/* Without JavaScript a talk opens from its #talk-… link, as a sheet shown by :target. */
-.sch-sheet:not([open]):target { display: block; position: fixed; inset: 0 0 0 auto; z-index: 100; overflow: auto; }
+/* Without JavaScript a talk opens from its #talk-… link, as a sheet shown by :target. The script marks <html> so a closed dialog is not shown again by :target. */
+html:not(.sch-script) .sch-sheet:not([open]):target { display: block; position: fixed; inset: 0 0 0 auto; z-index: 100; overflow: auto; }
 .sch-sheet-close { display: grid; place-items: center; text-decoration: none; }
 
 @media (max-width: 900px) {
