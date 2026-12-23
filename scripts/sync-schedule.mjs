@@ -19,7 +19,7 @@
 // missing, empty or malformed, or if the talks placed in slots dropped to less than half of what the
 // site has (pass --allow-drop to accept that). Zero placed talks is a normal state before the
 // organisers have built the program; the number of slots is not checked.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, rename } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { api, getJson, warn, clean, bioParagraphs, nameOf } from './cfp-api.mjs';
@@ -77,6 +77,7 @@ function convertSlot(raw, day) {
   if (!isObject(raw.room) || !Number.isInteger(raw.room.id) || !clean(raw.room.name)) fail(`${where}: no room`);
   if (!isObject(raw.sessionType) || !clean(raw.sessionType.name)) fail(`${where}: no session type`);
   const tz = clean(raw.timezone);
+  if (!tz) fail(`${where}: no time zone`);
   try { new Intl.DateTimeFormat('en', { timeZone: tz }); } catch { fail(`${where}: unknown time zone ${JSON.stringify(tz)}`); }
   if (zone && zone !== tz) fail(`${where}: time zone ${tz} differs from ${zone}`);
   zone = tz;
@@ -150,7 +151,8 @@ const schedule = {
   rooms: [...rooms.values()].sort((a, b) => a.weight - b.weight || a.id - b.id),
   days,
 };
-await writeFile(dataFile, `${JSON.stringify(schedule, null, 2)}\n`);
+await writeFile(`${dataFile}.tmp`, `${JSON.stringify(schedule, null, 2)}\n`);
+await rename(`${dataFile}.tmp`, dataFile);
 
 if (unknownSpeakers.size) {
   const ids = [...unknownSpeakers];

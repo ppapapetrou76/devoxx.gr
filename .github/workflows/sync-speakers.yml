@@ -52,12 +52,14 @@ jobs:
       # Each sync may fail on its own (continue-on-error); the last step fails the run if either did.
       - id: speakers
         continue-on-error: true
+        timeout-minutes: 6
         run: |
           npm run --silent sync-speakers | tee sync-speakers.log
           echo "summary=$(tail -n 1 sync-speakers.log)" >> "$GITHUB_OUTPUT"
 
       - id: schedule
         continue-on-error: true
+        timeout-minutes: 4
         run: |
           npm run --silent sync-schedule | tee sync-schedule.log
           echo "summary=$(tail -n 1 sync-schedule.log)" >> "$GITHUB_OUTPUT"
@@ -79,7 +81,8 @@ jobs:
           if [ "${#failed[@]}" -gt 0 ]; then
             git restore --source=HEAD --staged --worktree -- "${failed[@]}"
             git clean -fdq -- "${failed[@]}"
-            if [ -n "$pr" ] && git fetch --quiet origin "$BRANCH"; then
+            if [ -n "$pr" ]; then
+              git fetch --quiet origin "$BRANCH" || { echo "::error::Could not fetch $BRANCH, so a failed sync cannot be kept as it is in the open pull request."; exit 1; }
               git restore --source="origin/$BRANCH" --worktree -- "${failed[@]}"
             fi
           fi
@@ -88,8 +91,9 @@ jobs:
           if git diff --cached --quiet; then
             echo "Speakers and schedule match main."
             echo "action=none" >> "$GITHUB_OUTPUT"
-            # With a sync failing, the open pull request may hold what that sync last brought in.
-            if [ -n "$pr" ] && [ "$SYNC_FAILED" != "true" ]; then
+            # A failed sync's files were put back to what the pull request holds, so no difference left means the
+            # pull request holds nothing that differs from main.
+            if [ -n "$pr" ]; then
               gh pr close "$pr" --delete-branch \
                 --comment "Closed by the Sync speakers and schedule workflow: the speakers and schedule in the CFP app match main again."
             fi
@@ -127,6 +131,8 @@ jobs:
           SPEAKERS_CHANGED: ${{ steps.changes.outputs.speakers }}
           SCHEDULE_CHANGED: ${{ steps.changes.outputs.schedule }}
           PR: ${{ steps.changes.outputs.pr }}
+          SPEAKERS_OK: ${{ steps.speakers.outcome == 'success' }}
+          SCHEDULE_OK: ${{ steps.schedule.outcome == 'success' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -139,11 +145,15 @@ jobs:
           {
             echo "## What changes for visitors"
             echo
-            if [ "$SPEAKERS_CHANGED" -gt 0 ]; then
+            if [ "$SPEAKERS_OK" != "true" ]; then
+              echo "- The speakers sync failed in the latest run; this pull request keeps the speakers it had."
+            elif [ "$SPEAKERS_CHANGED" -gt 0 ]; then
               echo "- The confirmed speakers now match the CFP app (sync result: $SPEAKERS_SUMMARY)."
               echo "- Check the names, photos and bios before merging."
             fi
-            if [ "$SCHEDULE_CHANGED" -gt 0 ]; then
+            if [ "$SCHEDULE_OK" != "true" ]; then
+              echo "- The schedule sync failed in the latest run; this pull request keeps the schedule it had."
+            elif [ "$SCHEDULE_CHANGED" -gt 0 ]; then
               echo "- The schedule data now matches the CFP app (sync result: $SCHEDULE_SUMMARY)."
               echo "- Nothing shows on the site until the Schedule page is switched on."
             fi
@@ -165,5 +175,5 @@ jobs:
           SPEAKERS: ${{ steps.speakers.outcome }}
           SCHEDULE: ${{ steps.schedule.outcome }}
         run: |
-          echo "::error::Sync failed (speakers: $SPEAKERS, schedule: $SCHEDULE). Its data was left as on main; see the step log."
+          echo "::error::Sync failed (speakers: $SPEAKERS, schedule: $SCHEDULE). Its data was left as it was (as in the open pull request, else as on main); see the step log."
           exit 1

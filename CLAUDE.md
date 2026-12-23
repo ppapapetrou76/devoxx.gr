@@ -194,7 +194,7 @@ browser (403 for devoxx.gr), hence the copy. Nothing reads it yet: the Schedule 
   `slug` when the speaker is in `speakers.json`; without a slug there is no link). Render every field as text,
   never with `set:html`, and write JSON-LD with `jsonLdText()`.
 - Favourites counts and other daily noise are left out, so two runs in a row give the same file.
-- The sync writes nothing and fails on an API error or a missing, empty or malformed day. It refuses placed
+- The sync writes the file only after every check passed (to a temporary file, then renamed), and fails on an API error or a missing, empty or malformed day. It refuses placed
   talks dropping below half of what the site has (`-- --allow-drop` when run by hand accepts it). Today no talk
   is placed yet; that is accepted.
 - `site.event.schedulePublished` is the switch for showing the schedule; it is `false` and nothing reads it
