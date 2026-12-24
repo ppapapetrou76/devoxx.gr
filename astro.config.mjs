@@ -22,16 +22,7 @@ const moved = {
   '/program-committee/': '/team/',
   '/practical-tips-info/': '/faq/',
   '/info-for-speakers/': '/call-for-papers/',
-  '/talk/': '/',
-  '/schedule/': '/',
   '/schedule/speaker-details/': '/speakers/',
-  '/schedule/talks-by-tracks/': '/',
-  '/schedule/talks-by-sessions/': '/',
-  '/schedule/search-results/': '/',
-  '/schedule/wednesday-schedule/': '/',
-  '/schedule/thursday-schedule/': '/',
-  '/schedule/friday-schedule/': '/',
-  '/schedule/my-schedule/': '/',
   '/overview/': '/',
   '/mobile-app/': '/',
   '/newsletters/': '/#contact',
@@ -39,12 +30,25 @@ const moved = {
   '/workshop-1/': '/',
 };
 
-// The Schedule page is hidden until site.event.schedulePublished is true: no route, no sitemap entry, and
-// /schedule/ keeps redirecting. SCHEDULE_PREVIEW=1 (npm run dev:schedule) builds it anyway for a local look;
+// The Schedule page is hidden while site.event.schedulePublished is false: no route, no menu link, no sitemap entry, and
+// /schedule/ redirects to the homepage. SCHEDULE_PREVIEW=1 (npm run dev:schedule) builds it anyway for a local look;
 // then it is marked noindex and kept out of the sitemap.
 const schedulePublished = siteData.event.schedulePublished === true;
 const scheduleShown = schedulePublished || process.env.SCHEDULE_PREVIEW === '1';
-if (scheduleShown) delete moved['/schedule/'];
+// Old schedule and talk addresses lead to the Schedule page while it exists, and to the homepage while it is hidden.
+// '/schedule/' itself is the page's own route, so it is only redirected while the page is hidden.
+const scheduleTarget = scheduleShown ? '/schedule/' : '/';
+for (const from of [
+  '/talk/',
+  '/schedule/talks-by-tracks/',
+  '/schedule/talks-by-sessions/',
+  '/schedule/search-results/',
+  '/schedule/wednesday-schedule/',
+  '/schedule/thursday-schedule/',
+  '/schedule/friday-schedule/',
+  '/schedule/my-schedule/',
+]) moved[from] = scheduleTarget;
+if (!scheduleShown) moved['/schedule/'] = '/';
 
 const schedulePage = () => ({
   name: 'schedule-page',

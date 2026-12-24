@@ -35,6 +35,20 @@ export function proseBlocks(paragraphs = []) {
   return blocks;
 }
 
+// Where each placed talk sits: talk id -> day, times and room of its own slot (not of a live relay).
+// Talks are matched by id. A talk without a slot is not in the map.
+export function talkSlots(schedule) {
+  const roomName = new Map(schedule.rooms.map((r) => [r.id, r.name]));
+  const slots = new Map();
+  for (const day of schedule.days) {
+    for (const s of day.slots) {
+      if (!s.talk || s.overflow || slots.has(s.talk.id)) continue;
+      slots.set(s.talk.id, { day: dayLabel(day.date), start: hhmm(s.start), end: hhmm(s.end), startIso: s.start, endIso: s.end, room: roomName.get(s.room) });
+    }
+  }
+  return slots;
+}
+
 export function buildSchedule(schedule, speakersData) {
   const people = new Map(speakersData.speakers.map((s) => [s.id, s]));
   const roomName = new Map(schedule.rooms.map((r) => [r.id, r.name]));

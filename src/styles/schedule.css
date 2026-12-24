@@ -83,10 +83,11 @@ html:not(.sch-script) .sch-sheet:not([open]):target { display: block; position: 
   .sch-g-time { padding: 20px 0 6px; font-weight: 500; font-size: 18px; color: #fff; }
   .sch-g-talk, .sch-g-tba, .sch-g-pause { margin: 0 0 8px; }
   .sch-g-when { position: static; width: auto; height: auto; margin: 0 0 5px; overflow: visible; clip-path: none; white-space: normal; font: 14px var(--info); color: var(--soft); font-variant-numeric: tabular-nums; }
-  .sch-g-room { color: var(--text); display: inline-block; margin-left: 8px; }
+  .sch-g-room { color: var(--text); }
+  .sch-g-room::before { content: ' · ' / ''; color: var(--soft); }
   .sch-g-until { display: none; }
   .sch-g-pause .sch-g-when { margin: 0 0 0 auto; }
-  .sch-g-title { font-size: 18px; }
+  .sch-g-title { padding: 10px 0; margin: -10px 0; font-size: 18px; }
   .is-filtered .is-off, .is-filtered .sch-g-tba, .is-filtered .sch-g-time { display: none; }
   .sch-g-end { margin: 20px 0 0; }
 }
