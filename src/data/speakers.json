@@ -2,6 +2,34 @@
   "source": "https://dvgr27.cfp.dev/api/public",
   "speakers": [
     {
+      "id": 3374,
+      "slug": "jaroslav-bachorik",
+      "name": "Jaroslav Bachorik",
+      "firstName": "Jaroslav",
+      "lastName": "Bachorik",
+      "company": "Datadog",
+      "photo": "/images/speakers/jaroslav-bachorik.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-e77de9b1-ebc1-4295-9c7a-c1d6f57bc200.jpg",
+      "bio": [
+        "Jaroslav Bachorik is a Staff Software Engineer at Datadog, where he leads Java profiling. He has spent his career inside the JVM, working on JDK Flight Recorder, asynchronous stack walking, and CPU and allocation profiling, and as an OpenJDK Reviewer he helps shape the platform he profiles.",
+        "He also builds tools in the open. He maintains BTrace, the dynamic tracing tool for the JVM, and wrote Jafar, a fast parser for JFR recordings. Lately he has been putting AI agents to work on code review, CI triage, and performance investigations",
+        ".",
+        "What drives him: making what a running system does visible, and turning deep research into tools developers actually use."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/jbachorik/",
+        "x": "https://x.com/bachorikj"
+      },
+      "talks": [
+        {
+          "id": 3341,
+          "title": "Where Did My Memory Go? A Field Guide to Java Memory Profiles",
+          "track": "Java Language & Platform",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
       "id": 5351,
       "slug": "michelle-brenner",
       "name": "Michelle Brenner",
@@ -47,6 +75,32 @@
           "id": 3304,
           "title": "WebMCP: Turning Your Web App into a Tool for AI Agents",
           "track": "Front-end & UX",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 2223,
+      "slug": "ian-cooper",
+      "name": "Ian Cooper",
+      "firstName": "Ian",
+      "lastName": "Cooper",
+      "company": "Just Eat Takeaway",
+      "photo": "/images/speakers/ian-cooper.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-7b8007b2-b089-4546-848d-1ff0c8469a37.jpg",
+      "bio": [
+        "Polyglot Coding Architect in London, founder of #ldnug, speaker, tabletop gamer, geek. Tattooed, pierced, and bearded. The 'guv' on Paramore Brighter"
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/ian-cooper-2b059b/",
+        "x": "https://x.com/ICooper",
+        "bluesky": "https://bsky.app/profile/ICooper.bsky.social"
+      },
+      "talks": [
+        {
+          "id": 2371,
+          "title": "TDD and AI-Engineering",
+          "track": "Agentic Engineering & Tooling",
           "sessionType": "Conference"
         }
       ]
@@ -104,6 +158,61 @@
       ]
     },
     {
+      "id": 3373,
+      "slug": "scott-gerring",
+      "name": "Scott Gerring",
+      "firstName": "Scott",
+      "lastName": "Gerring",
+      "company": "Datadog",
+      "photo": "/images/speakers/scott-gerring.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-7d0e36aa-1cdf-443a-9f26-db5607aae309.jpg",
+      "bio": [
+        "Hi! I’m Scott. I’ve worked as various exciting variants of a code-pusher since who-knows-when. These days I work as a Developer Advocate @ Datadog. I live in Switzerland in the rather scenic Berner Oberland.",
+        "These days I focus on the technical foundations of software engineering & performance engineering - what does it take to build high-quality software, how can we best use our tools and languages, and how can an awareness of the lower levels of the stack help? I believe that knowledge of these foundational layers influences high-level design and engineering more than we often acknowledge, and I strive to make this understanding more approachable. I’m currently working primarily with Java, Rust, and eBPF, including open source work such as maintenance and contribution to OpenTelemetry.",
+        "https://blog.scottgerring.com/",
+        "https://www.linkedin.com/in/scottgerring/"
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/scottgerring/",
+        "bluesky": "https://bsky.app/profile/scottgerring.com"
+      },
+      "talks": [
+        {
+          "id": 3341,
+          "title": "Where Did My Memory Go? A Field Guide to Java Memory Profiles",
+          "track": "Java Language & Platform",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 7784,
+      "slug": "jigyasa-grover",
+      "name": "Jigyasa Grover",
+      "firstName": "Jigyasa",
+      "lastName": "Grover",
+      "company": "Afterdays",
+      "photo": "/images/speakers/jigyasa-grover.webp",
+      "photoSource": "https://lh3.googleusercontent.com/a/AAcHTteGbMI1B-zirqfUMot0DhcAEa3KkBqzp54gsk7aRQ16bA=s96-c",
+      "bio": [
+        "14-time award-winning AI Tech Lead and 'Sculpting Data for ML' co-author Jigyasa Grover drives global rider personalization and org-wide agentic AI at Uber in San Francisco after building large-scale ML systems at Twitter/X, Meta, and Faire. Handpicked by Google for its I/O keynote and Gemini launch, she serves on Google's Developer Advisory Board while advising Silicon Valley startups, enterprises, and venture funds on production machine learning and AI strategy.",
+        "As a LinkedIn Learning instructor and corporate AI educator for engineering teams at Morgan Stanley, FedEx, Accenture, and SVSG, Jigyasa has trained tens of thousands of engineers and leaders worldwide on production ML and agentic AI systems, while her book is assigned at Cornell Tech. A Google Developer Expert, Women Techmakers Ambassador, and World Economic Forum Global Shaper, she has been featured in Forbes, Business Insider, Communications of the ACM, VentureBeat, Observer, and MIT Sloan Management Review with BCG, and has spoken on 200+ stages across 21+ countries, including Harvard University, the United Nations, and Linux Foundation summits.",
+        "The UC San Diego alumna and Cornell, Maryland, Max Planck research fellow has earned competitive grants from the Canadian, Norwegian, and French governments, the Linux Foundation, and leading technology organizations. A GitHub Arctic Code Vault contributor with open-source contributions across Hugging Face, Apache, FOSSASIA, and the Python Software Foundation, Jigyasa mentors next-generation builders through the Google.org AI for Science Accelerator while helping shape responsible AI governance across global industry and academic boards."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/jigyasa-grover/",
+        "x": "https://x.com/jigyasa_grover"
+      },
+      "talks": [
+        {
+          "id": 8514,
+          "title": "Magic Carpet to Rug Pull: When Approved MCP Tools Turn on You",
+          "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
       "id": 8893,
       "slug": "marianne-hoornenborg",
       "name": "Marianne Hoornenborg",
@@ -153,6 +262,31 @@
           "id": 9853,
           "title": "How to Break an AI Feature: 6 AI interaction anti-patterns and how to fix them",
           "track": "Front-end & UX",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 7794,
+      "slug": "rishabh-misra",
+      "name": "Rishabh Misra",
+      "firstName": "Rishabh",
+      "lastName": "Misra",
+      "company": "Atlassian",
+      "photo": "/images/speakers/rishabh-misra.webp",
+      "photoSource": "https://lh3.googleusercontent.com/a/AAcHTtchmRhy-hscP2gn_u-kQYH2JHMevt4W8o7_cql5LTUhSOs=s96-c",
+      "bio": [
+        "I am a Principal ML Engineer & Researcher with over 10 years of experience in the AI and ML space. I am currently driving LLM pretraining, postraining, and personalization efforts at Atlassian, and have previously led Deep Learning & GenAI-powered user personalization at late-stage conversation commerce startup (Attentive), Twitter, and Amazon. I specialize in designing low-latency, large-scale Deep Learning models and shipping them to production. I have extensively published in NLP (Large Language Model / GenAI), Deep Learning, and Applied ML domains, accumulating over 1000 citations, and currently utilize my expertise as part of the research committee at leading AI conferences like ICML, KDD, TheWebConf, and so on. Due to my extensive contributions to ML Research, I am recognized by the US Government as one of the outstanding researchers. I campaign for a data-centric approach to AI and have co-authored a book on the topic: Sculpting Data for ML. I am also passionate about teaching and have been working on creating online ML courses with Udacity and LinkedIn Learning. My work has been featured extensively in media, notably by TechCrunch, Times of India, The Sun, Hindustan Times, Gizmodo, NBC, and Slash Film. You can find out more about me at rishabhmisra.github.io."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/rishabhmisra33/",
+        "x": "https://x.com/rishabh_misra_"
+      },
+      "talks": [
+        {
+          "id": 8514,
+          "title": "Magic Carpet to Rug Pull: When Approved MCP Tools Turn on You",
+          "track": "Agentic Engineering & Tooling",
           "sessionType": "Conference"
         }
       ]
@@ -258,6 +392,82 @@
           "id": 6027,
           "title": "Sed redux: Rewriting the Unix stream editor in Rust and optimizing its performance",
           "track": "Architecture & Modernization",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 1555,
+      "slug": "diana-todea",
+      "name": "Diana Todea",
+      "firstName": "Diana",
+      "lastName": "Todea",
+      "company": "VictoriaMetrics",
+      "photo": "/images/speakers/diana-todea.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-9be6e2d1-7047-4ffb-9a05-4fa12e9e2755.jpg",
+      "bio": [
+        "Diana is a CNCF Ambassador and Operational Resilience TAG lead. She is an OpenTelemetry Romanian localization maintainer and Docs approver, and Kepler maintainer. She co-leads the Neurodiversity Merge Forward community, and organizes Cloud Native Days Romania. Professionally, she is the Head of Developer Relations Engineering at VictoriaMetrics, where she works at the intersection of developer experience, observability, and open source community engagement."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/diana-todea-b2a79968/"
+      },
+      "talks": [
+        {
+          "id": 1709,
+          "title": "A penny for your AI thoughts: what are your AI apps actually doing?",
+          "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 1554,
+      "slug": "adriana-villela",
+      "name": "Adriana Villela",
+      "firstName": "Adriana",
+      "lastName": "Villela",
+      "company": "Dynatrace",
+      "photo": "/images/speakers/adriana-villela.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-8fa712e5-51a7-4245-bb1c-1a1de47a0d16.jpg",
+      "bio": [
+        "Adriana Villela is a blogger, host of the Geeking Out podcast, CNCF & AAIF Ambassador, OpenTelemetry Community Manager, and maintainer of the OpenTelemetry End User SIG. By day, she focuses on Observability and OpenTelemetry, as a Principal Developer Advocate at Dynatrace. By night, she climbs walls. She also loves capybaras, because they make her happy.",
+        "In past lives, Adriana worked at various large-scale enterprises as both an individual contributor and leader, including Tucows, Bank of Montreal, Ceridian, and Accenture."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/adrianavillela/",
+        "bluesky": "https://bsky.app/profile/adrianamvillela.bsky.social"
+      },
+      "talks": [
+        {
+          "id": 1709,
+          "title": "A penny for your AI thoughts: what are your AI apps actually doing?",
+          "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 5359,
+      "slug": "david-vonthenen",
+      "name": "David vonThenen",
+      "firstName": "David",
+      "lastName": "vonThenen",
+      "company": "NetApp",
+      "bio": [
+        "David vonThenen is an AI/ML Engineer where he focuses on production AI systems, enterprise AI data retrieval strategy, and architectures for explainable, governable, and reliable AI. His work spans agentic solutions, various RAG architectures, AI memory systems, multi-agent solutions, OpenSearch, data lineage, provenance, and AI governance.",
+        "David has more than 20 years of experience building production software across AI/ML, speech and NLP, Kubernetes, cloud-native platforms, storage, virtualization, and backup/recovery. He combines hands-on engineering with technical strategy, open-source leadership, developer advocacy, and customer integrations.",
+        "He has spoken at NVIDIA GTC, Devoxx (France, Poland, Greece, UK, Morocco), Open Data Science Conference (ODSC), WeAreDevelopers, and SCaLE on topics including explainable AI, agentic systems, model quantization, multimodal ML, and small language model training. His mission is to help teams move beyond AI prototypes and build systems that are observable, reproducible, trustworthy, and ready for production."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/davidvonthenen/",
+        "x": "https://x.com/davidvonthenen",
+        "bluesky": "https://bsky.app/profile/davidvonthenen.com"
+      },
+      "talks": [
+        {
+          "id": 5518,
+          "title": "Closed Weights, Visible Behavior: The Art of Reverse Engineering AI and ML Models",
+          "track": "Agentic Engineering & Tooling",
           "sessionType": "Conference"
         }
       ]
