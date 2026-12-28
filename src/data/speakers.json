@@ -2,6 +2,34 @@
   "source": "https://dvgr27.cfp.dev/api/public",
   "speakers": [
     {
+      "id": 2241,
+      "slug": "chris-ayers",
+      "name": "Chris Ayers",
+      "firstName": "Chris",
+      "lastName": "Ayers",
+      "company": "Microsoft",
+      "photo": "/images/speakers/chris-ayers.webp",
+      "photoSource": "https://avatars.githubusercontent.com/u/47988?v=4",
+      "bio": [
+        "Chris Ayers is a Principal Software Engineer at Microsoft, where he builds AI-driven tooling to analyze outages and incidents across Azure. His work focuses on improving the way engineers understand failures, uncover risks, and strengthen reliability at cloud scale.",
+        "With a background spanning DevOps, cloud architecture, and modern application design, Chris brings both engineering depth and practical experience to the challenge of making large systems more resilient. He’s also a frequent international speaker who loves sharing real-world lessons about developer productivity, reliability, containers, and automation.",
+        "Outside of work, Chris is a proud dad, lifelong gamer, avid reader, and unapologetic nerd."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/chris-l-ayers/",
+        "x": "https://x.com/Chris_L_Ayers",
+        "bluesky": "https://bsky.app/profile/chris-ayers.com"
+      },
+      "talks": [
+        {
+          "id": 2390,
+          "title": "Agent Skills and the Cost of Context",
+          "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
       "id": 3374,
       "slug": "jaroslav-bachorik",
       "name": "Jaroslav Bachorik",
@@ -320,6 +348,34 @@
       ]
     },
     {
+      "id": 5396,
+      "slug": "michalis-papadimitriou",
+      "name": "Michalis Papadimitriou",
+      "firstName": "Michalis",
+      "lastName": "Papadimitriou",
+      "company": "Neo4j | University of Manchester",
+      "photo": "/images/speakers/michalis-papadimitriou.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-613588e0-7cdf-4825-aa57-3daad1ae6c1c.jpg",
+      "bio": [
+        "Michalis Papadimitriou is a Senior Software Engineer at Neo4j and a Research Fellow at the University of Manchester. His core expertise includes open-source software development, hardware abstractions for high-level programming languages, compiler optimizations for GPU computing, and enabling large language model (LLM) inference on GPUs for the Java Virtual Machine (JVM).",
+        "He is focused on advancing high-performance AI and graph computing systems, with particular interest in GPU acceleration for machine learning workloads on the JVM through the TornadoVM framework, and continues to actively maintain the open-source GPULlama3.java project.",
+        "Before joining Neo4j, Michalis was a Research Fellow at the University of Manchester, where he contributed to the TornadoVM project as a Staff Software Engineer. Prior to that, he worked across a range of software stacks at Huawei Technologies and contributed to the open-source machine learning compiler Apache TVM while at OctoAI (formerly OctoML), which was later acquired by NVIDIA."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/michalis-papadimitriou/",
+        "x": "https://x.com/mikepapadim",
+        "bluesky": "https://bsky.app/profile/mikepapadim.bsky.social"
+      },
+      "talks": [
+        {
+          "id": 6039,
+          "title": "Java, LLMs and GPUs: When AI Starts Writing Java GPU Kernels.",
+          "track": "Java Language & Platform",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
       "id": 7284,
       "slug": "piotr-przybyl",
       "name": "Piotr Przybyl",
@@ -392,6 +448,32 @@
           "id": 6027,
           "title": "Sed redux: Rewriting the Unix stream editor in Rust and optimizing its performance",
           "track": "Architecture & Modernization",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 3354,
+      "slug": "thanos-stratikopoulos",
+      "name": "Thanos Stratikopoulos",
+      "firstName": "Thanos",
+      "lastName": "Stratikopoulos",
+      "company": "Beestream.ai/University of Manchester",
+      "photo": "/images/speakers/thanos-stratikopoulos.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-f6b86783-08b7-46db-8f82-ef26925b7603.jpg",
+      "bio": [
+        "Dr. Thanos Stratikopoulos (male) is a Principal Software Engineer at Beestream and Research Fellow at the University of Manchester with specialization on heterogeneous architectures and reconfigurable accelerators. He has authored more than 20 research articles in the field of hardware acceleration, system software and programming languages. Currently his work involves heterogeneous architectures ranging from low-power devices to high-end cloud deployments. He is one of the lead developers of TornadoVM and has been part of the team for the last eight years. In addition to his core contributions to the system's technical development, Dr. Stratikopoulos leads the project's communication and dissemination efforts, helping to articulate its goals and advancements to both academic and industrial audiences through talks, documentation, and outreach activities."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/stratika/",
+        "x": "https://x.com/thanos_str",
+        "bluesky": "https://bsky.app/profile/stratika.bsky.social"
+      },
+      "talks": [
+        {
+          "id": 6039,
+          "title": "Java, LLMs and GPUs: When AI Starts Writing Java GPU Kernels.",
+          "track": "Java Language & Platform",
           "sessionType": "Conference"
         }
       ]
