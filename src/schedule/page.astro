@@ -31,7 +31,7 @@ const placeText = (day, i) => {
   return i.place.relay?.length ? `${i.place.room}, with a live relay in ${list.format(i.place.relay)}` : i.place.room;
 };
 const openText = (i) =>
-  i.kind === 'relay' ? `${i.type}, live relay` : i.count > 1 ? `${i.count} sessions to be announced` : i.set ? i.type : `${i.type}, to be announced`;
+  i.kind === 'relay' ? `${i.type}, live relay` : i.count > 1 ? `${i.count} sessions to be announced` : i.set ? i.type : `${i.type}, details to follow`;
 const overlaps = (a, b) => a.startIso < b.endIso && b.startIso < a.endIso;
 const line = (t) => `t${t.replace(':', '')}`;
 const place = (i) => `grid-column:${i.kind === 'pause' ? '2 / -1' : `${i.place.from} / ${i.place.to}`};grid-row:${line(i.start)} / ${line(i.end)}`;

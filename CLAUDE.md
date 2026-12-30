@@ -13,7 +13,7 @@ change the site safely.
 ```sh
 npm install
 npm run dev        # http://localhost:4321
-npm run dev:schedule   # the same, with the hidden Schedule page switched on (see "Schedule page")
+npm run dev:schedule   # the same, with the Schedule page on even while `schedulePublished` is false (see "Schedule page")
 npm run build      # into dist/; the only automated check there is
 npm run preview    # serve dist/
 npm run webp -- [--width N | --square N] [--quality Q] <image>...   # resized .webp next to each image
@@ -89,10 +89,10 @@ URL), even though production is at `/`. Keep it working:
 FAQ page.
 
 **Redirects vs. new pages.** `astro.config.mjs` maps old WordPress URLs to new ones. `/schedule/...`,
-`/talk/` and others currently go to `/` (`/schedule/speaker-details/` goes to `/speakers/`). When you build a real page at one of those
-paths, remove its entry from the `moved` map, or the redirect and the page will collide (the Schedule page's own
-entry, `/schedule/`, is removed by the config while the page is shown; the other `/schedule/...` paths still redirect). When you
-rename or remove a page, add a redirect from the old path.
+`/talk/` and others go to `/` (`/schedule/speaker-details/` goes to `/speakers/`). When you build a real page at one of those
+paths, remove its entry from the `moved` map, or the redirect and the page will collide. The Schedule page is the exception:
+the config sets `/schedule/` and the old schedule, `/talk/` and day paths itself, and they lead to `/schedule/` while the page
+is shown and to `/` while it is hidden. When you rename or remove a page, add a redirect from the old path.
 
 **Same facts in several places.** Dates, prices, the venue and the ticket rules are repeated in
 `site.json`, `home.json` (`about.caption`, `dates`, `tickets`), and the HTML of `faq.html` and
@@ -201,7 +201,7 @@ browser (403 for devoxx.gr), hence the copy. The Schedule page reads it (see "Sc
 - The sync writes the file only after every check passed (to a temporary file, then renamed), and fails on an API error or a missing, empty or malformed day. It refuses placed
   talks dropping below half of what the site has (`-- --allow-drop` when run by hand accepts it). Today no talk
   is placed yet; that is accepted, and the page shows those slots as open.
-- `site.event.schedulePublished` is the switch for showing the schedule; it is `false` (see "Schedule page"). The API's own
+- `site.event.schedulePublished` is the switch for showing the schedule; it is `true` (see "Schedule page"). The API's own
   `schedulePublished` is already true, so it is not used.
 - For a new edition, change the API address in `scripts/cfp-api.mjs` (as for the speakers).
 
@@ -210,16 +210,21 @@ browser (403 for devoxx.gr), hence the copy. The Schedule page reads it (see "Sc
 `src/schedule/page.astro` builds `/schedule/` from `schedule.json` and `speakers.json` (speakers are matched by id; a
 speaker without a slug has no link). `model.js` turns the data into days, columns and grid items, so names, times,
 durations and rooms always come from the data. Rooms that only hold breaks get no column; a slot flagged `overflow` is
-the live relay of the Banquet room and is merged into its cell. Slots without a talk read "to be announced", and a talk
+the live relay of the Banquet room and is merged into its cell. Slots without a talk read "to be announced" (a single open slot reads "<type>, details to follow"), and a talk
 card shows its track and session type as tags. All API text is rendered as text.
 
-- **Hidden by default.** The page is not in `src/pages`. `astro.config.mjs` adds the route only when
+- **One switch.** The page is not in `src/pages`. `astro.config.mjs` adds the route only when
   `site.event.schedulePublished` is `true`, or when `SCHEDULE_PREVIEW=1` is set (`npm run dev:schedule`, or the
-  `schedule` preview server in `launch.json`). While hidden there is no page, no menu link, no sitemap entry, and
-  `/schedule/` redirects to the homepage like the other old schedule paths. A preview-only build marks the page
+  `schedule` preview server in `launch.json`). It is `true` now, so the page is live, indexable and in the sitemap.
+  The menu and footer entries marked `"schedule": true` in `site.json` and the day, time and room line on speaker pages
+  follow the same switch (`Base.astro` and `speakers/[slug].astro` read it). A preview-only build marks the page
   `noindex` and keeps it out of the sitemap.
-- **Switching it on:** set `schedulePublished` to `true`. The config then drops the `/schedule/` redirect by itself;
-  nothing else needs to change, except that the menu link has to be added by hand. The config reads `site.json` at start-up, so a running dev server needs a restart after the flag changes.
+- **Switching it off again:** set `schedulePublished` to `false`. The page, the menu and footer links, the sitemap entry and
+  the lines on speaker pages disappear, and `/schedule/` and the old schedule paths redirect to the homepage again.
+  The config reads `site.json` at start-up, so a running dev server needs a restart after the flag changes.
+- **Speaker pages** list the day, time and room of each talk that has a slot, linking to `/schedule/#talk-<id>`. Talks are
+  matched by id (`talkSlots()` in `model.js`); a talk without a slot shows nothing. The speaker and homepage JSON-LD are
+  left as they are: schema.org `Person` has no place for a slot, and times and rooms can still change.
 - Without JavaScript all three days are listed and a talk opens from its `#talk-<id>` link as a side sheet (CSS
   `:target`). With JavaScript one day shows at a time (from the hash, else today's date in Athens, else the first
   day), a talk opens in a `<dialog>` and its URL is shareable, and a track filter and an "On now" tag appear.
@@ -228,7 +233,7 @@ card shows its track and session type as tags. All API text is rendered as text.
 
 ## Upcoming work
 
-- **Schedule page links**: menu link, where old schedule links lead, times and rooms on speaker pages, search.
+- **Schedule search**: a search box on the Schedule page.
 - **Sponsor logos** in `home.sponsors.tiers` as sponsors sign.
 
 ## Writing style for site text
