@@ -428,6 +428,32 @@
       ]
     },
     {
+      "id": 5387,
+      "slug": "jeroen-rosenberg",
+      "name": "Jeroen Rosenberg",
+      "firstName": "Jeroen",
+      "lastName": "Rosenberg",
+      "company": "FreshMinds",
+      "photo": "/images/speakers/jeroen-rosenberg.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-d53614a9-f951-4d56-962b-34c8285b690f.jpg",
+      "bio": [
+        "Jeroen Rosenberg is a pragmatic software engineer and consultant based in Amsterdam, specializing in resilient systems, event-driven architectures, and data streaming at FreshMinds. With deep expertise in Java, Scala, and Kotlin, he helps teams modernize legacy systems and deliver robust products using Lean, Agile, and DevOps practices. Jeroen regularly conducts trainings in event-driven architecture and shares his experience at community events.",
+        "Outside of work, he founded the Amsterdam.scala meetup group and still co-hosts and runs training courses. When not coding or writing, you can find him eating nachos at the beach with the love of his life. He’s a proud father of four kids and uses them as an excuse to play with Lego again."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/jeroenrosenberg/",
+        "x": "https://x.com/jeroenrosenberg"
+      },
+      "talks": [
+        {
+          "id": 6026,
+          "title": "State of Confusion: Data Ownership in Event-Driven Systems",
+          "track": "Architecture & Modernization",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
       "id": 1552,
       "slug": "diomidis-spinellis",
       "name": "Diomidis Spinellis",
@@ -497,6 +523,33 @@
         {
           "id": 1709,
           "title": "A penny for your AI thoughts: what are your AI apps actually doing?",
+          "track": "Agentic Engineering & Tooling",
+          "sessionType": "Conference"
+        }
+      ]
+    },
+    {
+      "id": 7265,
+      "slug": "ron-veen",
+      "name": "Ron Veen",
+      "firstName": "Ron",
+      "lastName": "Veen",
+      "company": "Team Rockstars IT",
+      "photo": "/images/speakers/ron-veen.webp",
+      "photoSource": "https://devoxxian-image-thumbnails.s3-eu-west-1.amazonaws.com/profile-036da110-a931-41cb-8601-720bc2134adf.jpg",
+      "bio": [
+        "**Ron Veen** has spent more than 20 years on the JVM, working on everything from mainframes to microservices. He’s especially interested in where the Java platform is heading. He wrote the book on Project Loom, *Virtual Threads, Structured Concurrency, and Scoped Values* (2024), and his blog series on ronveen.com covers upcoming JEPs as they land. He’s a Special Agent and lead developer at Team Rockstars IT.",
+        "Ron has also written *Cloud-Native Development and Migration to Jakarta EE* (2023) and *Kotlin for Java Developers* (2025), and he has published articles in several technical magazines. He speaks regularly on three continents, at conferences including JAX London, WeAreDevelopers (Berlin and San Jose), GeeCon, JCon, Java Forum Stuttgart, JPrime, DevDays Europe, and Microsoft JDConf. He’s an Oracle Certified Java Programmer and Business Component Developer, but he’d rather talk about the code than the certificates."
+      ],
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/ron-veen/",
+        "x": "https://x.com/ronveen",
+        "bluesky": "https://bsky.app/profile/ronveen.bsky.social"
+      },
+      "talks": [
+        {
+          "id": 7169,
+          "title": "Stop Burning Tokens: The Developer’s Guide to AI Efficiency",
           "track": "Agentic Engineering & Tooling",
           "sessionType": "Conference"
         }
